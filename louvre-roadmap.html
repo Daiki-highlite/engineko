@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENGINEKO — ルーブル前への道</title>
+<script>
+  const _h = 'f74b1d6fb6832e2da1b9845af2bd9c9d420b8c97c517c474f5371074fb7f9676';
+  if (sessionStorage.getItem('engineko_auth') !== _h) location.replace('login.html');
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
+:root {
+  --paper:       #FAFAF8;
+  --ink:         #232323;
+  --ink-3:       #6B6B6B;
+  --ink-4:       #9A9A9A;
+  --ink-5:       #C8C8C8;
+  --border:      #E0E0DC;
+  --surface:     #F5F5F2;
+  --silver-dark: #5A6870;
+  --silver:      #8AABBA;
+  --silver-light:#BACCDA;
+  --silver-pale: #EBF1F4;
+
+  /* genre colors */
+  --g1: #8B7355;   --g1-pale: #F5EFE6;  /* プロダクト — 土/陶器 */
+  --g2: #5A6870;   --g2-pale: #EBF1F4;  /* ブランド   — 銀/空 */
+  --g3: #7A6F9E;   --g3-pale: #F0EEF8;  /* 国内認知   — 紫/インク */
+  --g4: #3D7A5C;   --g4-pale: #E8F4EE;  /* 海外展開   — 緑/旅 */
+  --g5: #B8722E;   --g5-pale: #FDF0E3;  /* EC販売    — 琥珀/金 */
+
+  --phase1: #4a90d9;
+  --phase2: #d4a017;
+  --phase3: #00a878;
+
+  --t: 220ms cubic-bezier(0.25,0.1,0.25,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Hiragino Sans',sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  padding-top: 0;
+}
+
+/* ====== NAV ====== */
+.topnav {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 28px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.nav-brand { text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.nav-brand img { height: 28px; width: auto; }
+.nav-brand-txt { font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: 0.06em; }
+.nav-links { display: flex; gap: 4px; }
+.nav-link {
+  text-decoration: none; font-size: 13px; font-weight: 500;
+  color: var(--ink-3); padding: 6px 14px; border-radius: 8px;
+  transition: background var(--t), color var(--t);
+}
+.nav-link:hover { background: var(--surface); color: var(--ink); }
+.nav-link.active { background: var(--silver-pale); color: var(--silver-dark); font-weight: 600; }
+.nav-logout {
+  font-size: 12px; color: var(--ink-5); padding: 6px 10px; border-radius: 8px;
+  cursor: pointer; background: none; border: none; font-family: inherit;
+  transition: background var(--t), color var(--t);
+}
+.nav-logout:hover { background: #fff0f0; color: #e05c5c; }
+
+/* ====== MAIN ====== */
+.main { padding: 28px 28px 60px; max-width: 1400px; margin: 0 auto; }
+
+/* ====== KGI HERO ====== */
+.kgi-hero {
+  background: linear-gradient(135deg, #1a2535 0%, #2c3e50 50%, #1a2535 100%);
+  border-radius: 16px;
+  padding: 32px 36px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.kgi-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.kgi-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
+  color: #8AABBA; text-transform: uppercase; margin-bottom: 10px;
+}
+.kgi-title {
+  font-size: 26px; font-weight: 700; color: #fff;
+  line-height: 1.3; margin-bottom: 8px;
+}
+.kgi-title span { color: #BACCDA; }
+.kgi-sub {
+  font-size: 13px; color: rgba(255,255,255,0.5);
+  max-width: 640px; line-height: 1.7;
+}
+.kgi-badge {
+  position: absolute; right: 36px; top: 50%; transform: translateY(-50%);
+  text-align: center;
+}
+.kgi-badge-icon { font-size: 52px; opacity: 0.7; line-height: 1; }
+.kgi-badge-txt { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 6px; letter-spacing: 0.06em; }
+
+/* ====== PHASE BAR ====== */
+.phase-bar {
+  display: flex; gap: 0; margin-bottom: 28px;
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.phase-seg {
+  flex: 1; padding: 14px 18px; background: #fff;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+.phase-seg:last-child { border-right: none; }
+.phase-seg-num {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; margin-bottom: 4px;
+}
+.phase-seg-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.phase-seg-period { font-size: 11px; color: var(--ink-4); margin-top: 2px; }
+.phase-seg-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  position: absolute; top: 14px; right: 16px;
+}
+.phase-seg.ph1 .phase-seg-num { color: var(--phase1); }
+.phase-seg.ph2 .phase-seg-num { color: var(--phase2); }
+.phase-seg.ph3 .phase-seg-num { color: var(--phase3); }
+.phase-seg.ph4 .phase-seg-num { color: #9B59B6; }
+.phase-seg.ph1 .phase-seg-dot { background: var(--phase1); }
+.phase-seg.ph2 .phase-seg-dot { background: var(--phase2); }
+.phase-seg.ph3 .phase-seg-dot { background: var(--phase3); }
+.phase-seg.ph4 .phase-seg-dot { background: #9B59B6; }
+
+/* ====== SECTION TITLE ====== */
+.section-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-4);
+  margin-bottom: 12px; padding-left: 2px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* ====== GENRE GRID ====== */
+.genre-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.genre-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 16px;
+  position: relative;
+  overflow: hidden;
+}
+.genre-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+}
+.genre-card.g1::before { background: var(--g1); }
+.genre-card.g2::before { background: var(--g2); }
+.genre-card.g3::before { background: var(--g3); }
+.genre-card.g4::before { background: var(--g4); }
+.genre-card.g5::before { background: var(--g5); }
+
+.genre-icon { font-size: 22px; margin-bottom: 8px; line-height: 1; }
+.genre-num {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; margin-bottom: 4px;
+}
+.g1 .genre-num { color: var(--g1); }
+.g2 .genre-num { color: var(--g2); }
+.g3 .genre-num { color: var(--g3); }
+.g4 .genre-num { color: var(--g4); }
+.g5 .genre-num { color: var(--g5); }
+
+.genre-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 6px; line-height: 1.4; }
+.genre-desc { font-size: 11px; color: var(--ink-3); line-height: 1.6; margin-bottom: 12px; }
+
+.genre-tasks { display: flex; flex-direction: column; gap: 5px; }
+.genre-task-item {
+  display: flex; align-items: flex-start; gap: 6px;
+  font-size: 11px; color: var(--ink-3); line-height: 1.5;
+}
+.genre-task-item::before {
+  content: '–'; flex-shrink: 0;
+  font-weight: 700; margin-top: 0;
+}
+.g1 .genre-task-item::before { color: var(--g1); }
+.g2 .genre-task-item::before { color: var(--g2); }
+.g3 .genre-task-item::before { color: var(--g3); }
+.g4 .genre-task-item::before { color: var(--g4); }
+.g5 .genre-task-item::before { color: var(--g5); }
+
+/* ====== MEMBER BOARD ====== */
+.member-board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.member-col {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.member-header {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.member-role {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-4); margin-bottom: 3px;
+}
+.member-name {
+  font-size: 15px; font-weight: 700; color: var(--ink);
+}
+.member-name-placeholder {
+  font-size: 12px; color: var(--ink-5);
+  font-style: italic; font-weight: 400;
+}
+.member-focus {
+  font-size: 10px; color: var(--ink-4); margin-top: 4px; line-height: 1.5;
+}
+.member-tasks { padding: 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+
+/* ====== TASK CARD ====== */
+.task-card {
+  border-radius: 8px;
+  padding: 10px 12px;
+  border: 1px solid;
+  position: relative;
+}
+.task-card.g1 { background: var(--g1-pale); border-color: #DDD0C0; }
+.task-card.g2 { background: var(--g2-pale); border-color: #CCDAE0; }
+.task-card.g3 { background: var(--g3-pale); border-color: #D8D4EC; }
+.task-card.g4 { background: var(--g4-pale); border-color: #C4DFCF; }
+.task-card.g5 { background: var(--g5-pale); border-color: #EDDDCC; }
+
+.task-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 2px 6px; border-radius: 4px;
+  margin-bottom: 5px;
+}
+.task-card.g1 .task-tag { background: var(--g1); color: #fff; }
+.task-card.g2 .task-tag { background: var(--g2); color: #fff; }
+.task-card.g3 .task-tag { background: var(--g3); color: #fff; }
+.task-card.g4 .task-tag { background: var(--g4); color: #fff; }
+.task-card.g5 .task-tag { background: var(--g5); color: #fff; }
+
+.task-name { font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.4; margin-bottom: 6px; }
+.task-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 6px;
+}
+.task-phase {
+  font-size: 9px; font-weight: 700; padding: 1px 6px;
+  border-radius: 3px; letter-spacing: 0.06em;
+}
+.task-phase.ph1 { background: rgba(74,144,217,0.12); color: var(--phase1); }
+.task-phase.ph2 { background: rgba(212,160,23,0.12); color: var(--phase2); }
+.task-phase.ph3 { background: rgba(0,168,120,0.12); color: var(--phase3); }
+.task-phase.ph4 { background: rgba(155,89,182,0.12); color: #9B59B6; }
+
+.task-status {
+  font-size: 9px; font-weight: 600; letter-spacing: 0.04em;
+  display: flex; align-items: center; gap: 3px;
+}
+.task-status .dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+.task-status.todo .dot   { background: var(--ink-5); }
+.task-status.doing .dot  { background: var(--phase1); }
+.task-status.done .dot   { background: var(--phase3); }
+.task-status.todo   { color: var(--ink-5); }
+.task-status.doing  { color: var(--phase1); }
+.task-status.done   { color: var(--phase3); }
+
+/* ====== STRATEGY NOTES ====== */
+.strategy-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  margin-bottom: 32px;
+}
+.strategy-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px 22px;
+}
+.strategy-card-title {
+  font-size: 13px; font-weight: 700; color: var(--ink);
+  margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+}
+.strategy-card-title span {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 4px;
+  background: var(--silver-pale); color: var(--silver-dark);
+}
+.strategy-list { display: flex; flex-direction: column; gap: 8px; }
+.strategy-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 12px; color: var(--ink-3); line-height: 1.6;
+}
+.strategy-item-num {
+  width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700;
+  background: var(--surface); color: var(--ink-4); margin-top: 1px;
+}
+
+/* ====== LEGEND ====== */
+.legend-row {
+  display: flex; gap: 20px; flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding: 14px 18px;
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+}
+.legend-group { display: flex; align-items: center; gap: 16px; }
+.legend-label { font-size: 10px; font-weight: 700; color: var(--ink-4); letter-spacing: 0.1em; text-transform: uppercase; }
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--ink-3); }
+.legend-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.legend-sep { width: 1px; height: 20px; background: var(--border); }
+
+/* ====== UTILS ====== */
+.mb-24 { margin-bottom: 24px; }
+.mb-32 { margin-bottom: 32px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="topnav">
+  <a class="nav-brand" href="index.html">
+    <img src="logo-side.png" alt="ENGINEKO" onerror="this.style.display='none'">
+    <span class="nav-brand-txt">ENGINEKO</span>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="index.html">ダッシュボード</a>
+    <a class="nav-link" href="persona.html">ペルソナ</a>
+    <a class="nav-link" href="sns.html">SNS</a>
+    <a class="nav-link" href="outputs.html">アウトプット</a>
+    <a class="nav-link active" href="louvre-roadmap.html">ルーブル戦略</a>
+    <a class="nav-link" href="en-process.html">海外</a>
+  </div>
+  <button class="nav-logout" onclick="sessionStorage.clear();location.replace('login.html')">ログアウト</button>
+</nav>
+
+<div class="main">
+
+  <!-- KGI HERO -->
+  <div class="kgi-hero">
+    <div class="kgi-label">KGI — Key Goal Indicator</div>
+    <div class="kgi-title">パリ装飾美術館（MAD）<span>ブティック</span><br>107RIVOLI での常設販売を実現する</div>
+    <div class="kgi-sub">
+      工芸・デザイン・玩具を専門とする世界最高峰の美術館がルーブル宮殿の西翼に入居。
+      MADでの取り扱いは、ルーブルとの公式コラボへの最も権威あるルート。
+    </div>
+    <div class="kgi-badge">
+      <div class="kgi-badge-icon">🏛️</div>
+      <div class="kgi-badge-txt">Musée des Arts<br>Décoratifs · Paris</div>
+    </div>
+  </div>
+
+  <!-- PHASE BAR -->
+  <div class="section-label">ロードマップ フェーズ</div>
+  <div class="phase-bar mb-32">
+    <div class="phase-seg ph1">
+      <div class="phase-seg-dot"></div>
+      <div class="phase-seg-num">Phase 1</div>
+      <div class="phase-seg-title">基盤構築</div>
+      <div class="phase-seg-period">0〜6ヶ月</div>
+    </div>
+    <div class="phase-seg ph2">
+      <div class="phase-seg-dot"></div>
+      <div class="phase-seg-num">Phase 2</div>
+      <div class="phase-seg-title">国内プレゼンス確立</div>
+      <div class="phase-seg-period">6〜18ヶ月</div>
+    </div>
+    <div class="phase-seg ph3">
+      <div class="phase-seg-dot"></div>
+      <div class="phase-seg-num">Phase 3</div>
+      <div class="phase-seg-title">ヨーロッパ進出</div>
+      <div class="phase-seg-period">18〜36ヶ月</div>
+    </div>
+    <div class="phase-seg ph4">
+      <div class="phase-seg-dot"></div>
+      <div class="phase-seg-num">Phase 4</div>
+      <div class="phase-seg-title">MAD 実現</div>
+      <div class="phase-seg-period">36〜60ヶ月</div>
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend-row mb-24">
+    <div class="legend-group">
+      <div class="legend-label">ジャンル</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--g1)"></div>プロダクト</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--g2)"></div>ブランド</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--g3)"></div>国内認知</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--g4)"></div>海外展開</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--g5)"></div>EC/販売</div>
+    </div>
+    <div class="legend-sep"></div>
+    <div class="legend-group">
+      <div class="legend-label">フェーズ</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--phase1)"></div>Ph.1</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--phase2)"></div>Ph.2</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--phase3)"></div>Ph.3</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#9B59B6"></div>Ph.4</div>
+    </div>
+    <div class="legend-sep"></div>
+    <div class="legend-group">
+      <div class="legend-label">ステータス</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--ink-5)"></div>未着手</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--phase1)"></div>進行中</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--phase3)"></div>完了</div>
+    </div>
+  </div>
+
+  <!-- 5 GENRES -->
+  <div class="section-label">5つのアクションジャンル</div>
+  <div class="genre-grid mb-32">
+
+    <!-- G1 プロダクト -->
+    <div class="genre-card g1">
+      <div class="genre-icon">🏺</div>
+      <div class="genre-num">Genre 01</div>
+      <div class="genre-title">プロダクト &amp;<br>工芸品質</div>
+      <div class="genre-desc">MADが求める「素材の革新性」と「卓越した造形」を追求。単なるトイを超えた工芸品として評価される品質基盤を構築する。</div>
+      <div class="genre-tasks">
+        <div class="genre-task-item">素材・製法の革新性ドキュメント化</div>
+        <div class="genre-task-item">パッケージング高級化（アンボックス体験）</div>
+        <div class="genre-task-item">プロダクトシリーズ・コレクション整理</div>
+        <div class="genre-task-item">価格帯の見直し（高価格帯へシフト）</div>
+        <div class="genre-task-item">生産体制の安定化・スケール証明</div>
+      </div>
+    </div>
+
+    <!-- G2 ブランド -->
+    <div class="genre-card g2">
+      <div class="genre-icon">📖</div>
+      <div class="genre-num">Genre 02</div>
+      <div class="genre-title">ブランドストーリー &amp;<br>アートコンテクスト</div>
+      <div class="genre-desc">「縁技猫」が現代社会・工芸史のどこに位置するかを言語化。英仏語で世界に発信できるブランド哲学を構築する。</div>
+      <div class="genre-tasks">
+        <div class="genre-task-item">英・仏語コンセプトシート作成</div>
+        <div class="genre-task-item">文化的背景・歴史文脈のテキスト化</div>
+        <div class="genre-task-item">ビジュアルアイデンティティの統一</div>
+        <div class="genre-task-item">ルックブック・ポートフォリオ制作</div>
+        <div class="genre-task-item">評論・アート文脈テキスト（キュレーター向け）</div>
+      </div>
+    </div>
+
+    <!-- G3 国内認知 -->
+    <div class="genre-card g3">
+      <div class="genre-icon">📣</div>
+      <div class="genre-num">Genre 03</div>
+      <div class="genre-title">国内認知 &amp;<br>メディア獲得</div>
+      <div class="genre-desc">MADバイヤーへの説得材料となる国内での権威・実績を積む。デザイン賞受賞・百貨店取り扱い・メディア露出が武器になる。</div>
+      <div class="genre-tasks">
+        <div class="genre-task-item">Instagram 1万フォロワー達成</div>
+        <div class="genre-task-item">グッドデザイン賞・工芸賞への応募</div>
+        <div class="genre-task-item">プレスリリース配信・メディア露出</div>
+        <div class="genre-task-item">国内ギャラリー・百貨店での展示実績</div>
+        <div class="genre-task-item">コレクター・インフルエンサーとのコラボ</div>
+      </div>
+    </div>
+
+    <!-- G4 海外展開 -->
+    <div class="genre-card g4">
+      <div class="genre-icon">✈️</div>
+      <div class="genre-num">Genre 04</div>
+      <div class="genre-title">海外展開 &amp;<br>バイヤー開拓</div>
+      <div class="genre-desc">メゾン・エ・オブジェ出展によりヨーロッパのバイヤーと接触。パリのコンセプトストアでの実績を積み、MADへの道を拓く。</div>
+      <div class="genre-tasks">
+        <div class="genre-task-item">メゾン・エ・オブジェ出展（審査通過）</div>
+        <div class="genre-task-item">パリのコンセプトストア営業（Merci等）</div>
+        <div class="genre-task-item">MADブティックバイヤーのリサーチ</div>
+        <div class="genre-task-item">フランスのエージェント・コネクション構築</div>
+        <div class="genre-task-item">MADバイヤーへの直接アプローチ</div>
+      </div>
+    </div>
+
+    <!-- G5 EC販売 -->
+    <div class="genre-card g5">
+      <div class="genre-icon">🛍️</div>
+      <div class="genre-num">Genre 05</div>
+      <div class="genre-title">EC &amp; 販売基盤</div>
+      <div class="genre-desc">国際卸売・ECの体制を整え、バイヤーとの商談をスムーズに進める。安定した供給体制がMADとの契約に不可欠。</div>
+      <div class="genre-tasks">
+        <div class="genre-task-item">英語ECサイト構築・Shopify整備</div>
+        <div class="genre-task-item">国際配送体制（EU関税対応）</div>
+        <div class="genre-task-item">卸売プライスリスト・注文書（英語）</div>
+        <div class="genre-task-item">MoMA Design Store サブミッション準備</div>
+        <div class="genre-task-item">海外決済・インボイス・税務対応</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MEMBER TASK BOARD -->
+  <div class="section-label">メンバー別タスクボード（5名）</div>
+  <div class="member-board mb-32">
+
+    <!-- MEMBER A: ディレクター -->
+    <div class="member-col">
+      <div class="member-header">
+        <div class="member-role">Member A · Director</div>
+        <div class="member-name member-name-placeholder">── 名前を入力 ──</div>
+        <div class="member-focus">全体戦略 · 海外パートナー · スケジュール管理</div>
+      </div>
+      <div class="member-tasks">
+
+        <div class="task-card g2">
+          <div class="task-tag">ブランド</div>
+          <div class="task-name">MAD戦略ロードマップ策定・メンバー共有</div>
+          <div class="task-meta">
+            <span class="task-phase ph1">Ph.1</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g2">
+          <div class="task-tag">ブランド</div>
+          <div class="task-name">英仏語コンセプトシート監修・最終承認</div>
+          <div class="task-meta">
+            <span class="task-phase ph1">Ph.1</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g4">
+          <div class="task-tag">海外展開</div>
+          <div class="task-name">フランスのエージェント・代理人リサーチ</div>
+          <div class="task-meta">
+            <span class="task-phase ph2">Ph.2</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g4">
+          <div class="task-tag">海外展開</div>
+          <div class="task-name">メゾン・エ・オブジェ出展申請・予算確保</div>
+          <div class="task-meta">
+            <span class="task-phase ph2">Ph.2</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g4">
+          <div class="task-tag">海外展開</div>
+          <div class="task-name">MADバイヤーへのファーストコンタクト</div>
+          <div class="task-meta">
+            <span class="task-phase ph3">Ph.3</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g4">
+          <div class="task-tag">海外展開</div>
+          <div class="task-name">MAD正式商談・取扱契約交渉</div>
+          <div class="task-meta">
+            <span class="task-phase ph4">Ph.4</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MEMBER B: アーティザン -->
+    <div class="member-col">
+      <div class="member-header">
+        <div class="member-role">Member B · Artisan</div>
+        <div class="member-name member-name-placeholder">── 名前を入力 ──</div>
+        <div class="member-focus">プロダクト開発 · 品質管理 · 製造体制</div>
+      </div>
+      <div class="member-tasks">
+
+        <div class="task-card g1">
+          <div class="task-tag">プロダクト</div>
+          <div class="task-name">素材・製法の革新性を言語化・資料化</div>
+          <div class="task-meta">
+            <span class="task-phase ph1">Ph.1</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g1">
+          <div class="task-tag">プロダクト</div>
+          <div class="task-name">プロダクトシリーズ整理・コレクション名称決定</div>
+          <div class="task-meta">
+            <span class="task-phase ph1">Ph.1</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g1">
+          <div class="task-tag">プロダクト</div>
+          <div class="task-name">高価格帯ラインの試作・品質基準策定</div>
+          <div class="task-meta">
+            <span class="task-phase ph1">Ph.1</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g1">
+          <div class="task-tag">プロダクト</div>
+          <div class="task-name">パッケージング（高級化）の仕様設計・試作</div>
+          <div class="task-meta">
+            <span class="task-phase ph2">Ph.2</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g1">
+          <div class="task-tag">プロダクト</div>
+          <div class="task-name">生産体制の文書化（安定供給の証明）</div>
+          <div class="task-meta">
+            <span class="task-phase ph2">Ph.2</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g4">
+          <div class="task-tag">海外展開</div>
+          <div class="task-name">MAD向け限定エディション企画・制作</div>
+          <div class="task-meta">
+            <span class="task-phase ph3">Ph.3</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MEMBER C: クリエイティブ -->
+    <div class="member-col">
+      <div class="member-header">
+        <div class="member-role">Member C · Creative</div>
+        <div class="member-name member-name-placeholder">── 名前を入力 ──</div>
+        <div class="member-focus">ビジュアル · ブランディング · SNS運用</div>
+      </div>
+      <div class="member-tasks">
+
+        <div class="task-card g2">
+          <div class="task-tag">ブランド</div>
+          <div class="task-name">ビジュアルアイデンティティ統一・ガイドライン整備</div>
+          <div class="task-meta">
+            <span class="task-phase ph1">Ph.1</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g2">
+          <div class="task-tag">ブランド</div>
+          <div class="task-name">コンセプトシート（日→英→仏）ビジュアル版作成</div>
+          <div class="task-meta">
+            <span class="task-phase ph1">Ph.1</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g3">
+          <div class="task-tag">国内認知</div>
+          <div class="task-name">Instagram 投稿テンプレート・運用ルール確立</div>
+          <div class="task-meta">
+            <span class="task-phase ph1">Ph.1</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g2">
+          <div class="task-tag">ブランド</div>
+          <div class="task-name">ルックブック・ポートフォリオ（印刷物）制作</div>
+          <div class="task-meta">
+            <span class="task-phase ph2">Ph.2</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g3">
+          <div class="task-tag">国内認知</div>
+          <div class="task-name">Instagram 1万フォロワー達成（コンテンツ戦略）</div>
+          <div class="task-meta">
+            <span class="task-phase ph2">Ph.2</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g4">
+          <div class="task-tag">海外展開</div>
+          <div class="task-name">メゾン出展ブースデザイン・展示ビジュアル制作</div>
+          <div class="task-meta">
+            <span class="task-phase ph3">Ph.3</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MEMBER D: PR / 広報 -->
+    <div class="member-col">
+      <div class="member-header">
+        <div class="member-role">Member D · PR / Media</div>
+        <div class="member-name member-name-placeholder">── 名前を入力 ──</div>
+        <div class="member-focus">メディア露出 · 受賞 · 国内イベント</div>
+      </div>
+      <div class="member-tasks">
+
+        <div class="task-card g3">
+          <div class="task-tag">国内認知</div>
+          <div class="task-name">プレスキット（英語版）作成・メディアリスト整備</div>
+          <div class="task-meta">
+            <span class="task-phase ph1">Ph.1</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g3">
+          <div class="task-tag">国内認知</div>
+          <div class="task-name">グッドデザイン賞・工芸賞への応募（第1弾）</div>
+          <div class="task-meta">
+            <span class="task-phase ph1">Ph.1</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g3">
+          <div class="task-tag">国内認知</div>
+          <div class="task-name">国内デザインメディアへのプレスリリース配信</div>
+          <div class="task-meta">
+            <span class="task-phase ph2">Ph.2</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g3">
+          <div class="task-tag">国内認知</div>
+          <div class="task-name">百貨店・ギャラリーへの展示交渉・実績構築</div>
+          <div class="task-meta">
+            <span class="task-phase ph2">Ph.2</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g4">
+          <div class="task-tag">海外展開</div>
+          <div class="task-name">海外メディア（仏語圏）へのPRアプローチ開始</div>
+          <div class="task-meta">
+            <span class="task-phase ph3">Ph.3</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g3">
+          <div class="task-tag">国内認知</div>
+          <div class="task-name">コレクター・インフルエンサーとのコラボ企画</div>
+          <div class="task-meta">
+            <span class="task-phase ph2">Ph.2</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MEMBER E: ビジネス / EC -->
+    <div class="member-col">
+      <div class="member-header">
+        <div class="member-role">Member E · Business / EC</div>
+        <div class="member-name member-name-placeholder">── 名前を入力 ──</div>
+        <div class="member-focus">EC構築 · 卸売体制 · バイヤー開拓</div>
+      </div>
+      <div class="member-tasks">
+
+        <div class="task-card g5">
+          <div class="task-tag">EC/販売</div>
+          <div class="task-name">英語ECサイト構築（Shopify）・多通貨対応</div>
+          <div class="task-meta">
+            <span class="task-phase ph1">Ph.1</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g5">
+          <div class="task-tag">EC/販売</div>
+          <div class="task-name">卸売プライスリスト・注文書（英語）作成</div>
+          <div class="task-meta">
+            <span class="task-phase ph1">Ph.1</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g5">
+          <div class="task-tag">EC/販売</div>
+          <div class="task-name">国際配送体制・EU関税・インボイス整備</div>
+          <div class="task-meta">
+            <span class="task-phase ph2">Ph.2</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g5">
+          <div class="task-tag">EC/販売</div>
+          <div class="task-name">MoMA Design Store サブミッション資料提出</div>
+          <div class="task-meta">
+            <span class="task-phase ph2">Ph.2</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g4">
+          <div class="task-tag">海外展開</div>
+          <div class="task-name">パリのコンセプトストア営業リスト作成・アプローチ</div>
+          <div class="task-meta">
+            <span class="task-phase ph3">Ph.3</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+        <div class="task-card g5">
+          <div class="task-tag">EC/販売</div>
+          <div class="task-name">MAD向け卸売条件・契約書（仏語）準備</div>
+          <div class="task-meta">
+            <span class="task-phase ph4">Ph.4</span>
+            <span class="task-status todo"><span class="dot"></span>未着手</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STRATEGY NOTES -->
+  <div class="section-label">戦略ポイント — MADルート詳細</div>
+  <div class="strategy-grid mb-32">
+
+    <div class="strategy-card">
+      <div class="strategy-card-title">
+        なぜMADが最優先か
+        <span>Why MAD</span>
+      </div>
+      <div class="strategy-list">
+        <div class="strategy-item">
+          <div class="strategy-item-num">1</div>
+          <div>ルーブル本館の公式ショップはRMN（国立美術館連合）が厳格に管理し、現代アーティストの参入は極めて困難。</div>
+        </div>
+        <div class="strategy-item">
+          <div class="strategy-item-num">2</div>
+          <div>MAD（パリ装飾美術館）はルーブル宮殿西翼に入居し、デザイン・工芸・玩具を専門とする世界最高峰の機関。</div>
+        </div>
+        <div class="strategy-item">
+          <div class="strategy-item-num">3</div>
+          <div>MADのブティック「107RIVOLI」は革新的なデザインプロダクトに開かれており、ENGINEKOの工芸的アプローチと親和性が高い。</div>
+        </div>
+        <div class="strategy-item">
+          <div class="strategy-item-num">4</div>
+          <div>MADでの取り扱い実績は、RMNへのアプローチや世界の一流ギャラリーへの扉を開く強力な証明書となる。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="strategy-card">
+      <div class="strategy-card-title">
+        MADバイヤーが重視する選定基準
+        <span>Selection Criteria</span>
+      </div>
+      <div class="strategy-list">
+        <div class="strategy-item">
+          <div class="strategy-item-num">✦</div>
+          <div><strong>素材の革新性</strong>　— 既存の工芸・製法との差別化。「なぜこの素材か」を明確に説明できるか。</div>
+        </div>
+        <div class="strategy-item">
+          <div class="strategy-item-num">✦</div>
+          <div><strong>デザインの歴史的文脈</strong>　— 工芸・アートの歴史においてどう位置づけられるか。コンテクストの強さ。</div>
+        </div>
+        <div class="strategy-item">
+          <div class="strategy-item-num">✦</div>
+          <div><strong>ブランドの権威・実績</strong>　— 受賞歴・メディア掲載・著名ギャラリーとの関係性。</div>
+        </div>
+        <div class="strategy-item">
+          <div class="strategy-item-num">✦</div>
+          <div><strong>安定した供給体制</strong>　— 継続的な取り扱いが可能な生産量と品質の一貫性。</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER NOTE -->
+  <div style="text-align:center; padding: 20px 0; border-top: 1px solid var(--border);">
+    <p style="font-size:11px; color:var(--ink-5);">
+      ENGINEKO · ルーブル前への道 — MAD戦略ロードマップ · 最終更新: 2026.05.22
+    </p>
+    <p style="font-size:11px; color:var(--ink-5); margin-top:4px;">
+      KGI: 107RIVOLI（パリ装飾美術館ブティック）での常設販売実現　|　戦略優先: MADルート
+    </p>
+  </div>
+
+</div><!-- /main -->
+
+</body>
+</html>
