@@ -777,7 +777,340 @@
     font-family: var(--f-en);
     letter-spacing: 0.1em;
   }
+
+  /* ========= MILESTONE（展示マイルストーン） ========= */
+  .ms-wrap { margin-bottom: var(--sp-6); }
+  .ms-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-3);
+  }
+  .ms-lead {
+    font-size: 12px; color: var(--c-ink-3); line-height: 1.75;
+    max-width: 62ch;
+  }
+  .ms-total {
+    background: var(--c-white); border: 1px solid var(--c-border);
+    border-radius: var(--r-lg); padding: var(--sp-2) var(--sp-4);
+    text-align: right; white-space: nowrap;
+  }
+  .ms-total .lbl {
+    font-family: var(--f-en); font-size: 9px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--c-ink-4); display: block;
+  }
+  .ms-total .val {
+    font-family: var(--f-en); font-size: 20px; font-weight: 500;
+    color: var(--c-gold-dk); letter-spacing: 0.02em;
+  }
+
+  .ms-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-3); align-items: stretch;
+  }
+  .ms-card {
+    position: relative;
+    background: var(--c-white);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-lg);
+    padding: var(--sp-4);
+    display: flex; flex-direction: column; gap: var(--sp-2);
+    transition: border-color var(--t), transform var(--t), box-shadow var(--t);
+    border-top: 3px solid var(--ms-c, var(--c-gold));
+  }
+  .ms-card:hover {
+    border-color: var(--ms-c, var(--c-gold));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  }
+  .ms-phase {
+    font-family: var(--f-en); font-size: 9px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ms-c, var(--c-gold));
+    font-weight: 500;
+  }
+  .ms-venue {
+    font-size: 14px; font-weight: 700; letter-spacing: 0.04em;
+    line-height: 1.4; color: var(--c-ink);
+  }
+  .ms-when {
+    font-family: var(--f-en); font-size: 11px; letter-spacing: 0.06em;
+    color: var(--c-ink-3);
+  }
+  .ms-when .dur { color: var(--c-ink-4); margin-left: 6px; }
+  .ms-cost {
+    font-family: var(--f-en); font-size: 17px; font-weight: 500;
+    letter-spacing: 0.02em; color: var(--c-ink);
+    padding-bottom: var(--sp-2); border-bottom: 1px dashed var(--c-border);
+  }
+  .ms-role {
+    font-size: 11.5px; line-height: 1.7; color: var(--c-ink-2);
+  }
+  .ms-why {
+    font-size: 11px; line-height: 1.7; color: var(--c-ink-3);
+    background: var(--c-surface); border-radius: var(--r-md);
+    padding: var(--sp-2) var(--sp-3); margin-top: auto;
+  }
+  .ms-why .why-lbl {
+    display: block; font-size: 9px; font-family: var(--f-en);
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--c-ink-4); margin-bottom: 3px;
+  }
+  .ms-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .ms-tag {
+    font-size: 10px; letter-spacing: 0.04em; padding: 2px 7px;
+    border-radius: 100px; background: var(--c-gold-pale); color: var(--c-gold-dk);
+  }
+  .ms-tag.alt { background: rgba(74,144,217,0.08); color: var(--c-info); }
+  .ms-tag.warn { background: rgba(212,160,23,0.10); color: var(--c-warn); }
+
+  /* ファネル矢印バー */
+  .ms-funnel {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-3); margin-top: var(--sp-3);
+  }
+  .ms-funnel-step {
+    font-size: 10.5px; color: var(--c-ink-3); line-height: 1.6;
+    background: var(--c-white); border: 1px solid var(--c-border);
+    border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3);
+    position: relative;
+  }
+  .ms-funnel-step::after {
+    content: '→'; position: absolute; right: -13px; top: 50%;
+    transform: translateY(-50%); color: var(--c-ink-5); font-size: 12px;
+  }
+  .ms-funnel-step:last-child::after { content: ''; }
+  .ms-funnel-step strong { color: var(--c-ink); font-weight: 700; }
+
+  .ms-foot {
+    margin-top: var(--sp-3); font-size: 11px; color: var(--c-ink-4);
+    display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap;
+  }
+  .ms-foot a { color: var(--c-gold-dk); text-decoration: none; border-bottom: 1px solid var(--c-gold-lt); }
+  .ms-foot a:hover { color: var(--c-ink); }
+
+  @media (max-width: 1100px) {
+    .ms-grid, .ms-funnel { grid-template-columns: repeat(2, 1fr); }
+    .ms-funnel-step:nth-child(2)::after { content: ''; }
+  }
+  @media (max-width: 640px) {
+    .ms-grid, .ms-funnel { grid-template-columns: 1fr; }
+    .ms-funnel-step::after { content: ''; }
+  }
+
+
+  /* ========= GANTT（展示ガントチャート） ========= */
+  .gt-wrap { margin-bottom: var(--sp-6); }
+  .gt-legend {
+    display: flex; align-items: center; gap: var(--sp-4);
+    flex-wrap: wrap; margin-bottom: var(--sp-3); padding-left: 2px;
+  }
+  .gt-lg {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--c-ink-3); letter-spacing: 0.04em;
+  }
+  .gt-lg i { width: 16px; height: 9px; border-radius: 4px; display: inline-block; flex: none; }
+  .gt-lg i.ev {
+    width: 11px; height: 15px; border-radius: 3px;
+    background: var(--c-ink-2); box-shadow: inset 0 0 0 2px var(--c-white);
+  }
+  .gt-lg i.dep { width: 18px; height: 0; border-radius: 0; border-top: 1.5px dashed var(--c-ink-4); }
+  .gt-lg i.today { width: 2px; height: 14px; background: var(--c-urgent); border-radius: 1px; }
+  .gt-sep { padding-left: var(--sp-3); border-left: 1px solid var(--c-border); }
+  .gt-hint { color: var(--c-ink-4); font-size: 10.5px; }
+  .gt-allbtn {
+    font-family: var(--f-jp); font-size: 10.5px; letter-spacing: 0.04em;
+    color: var(--c-gold-dk); background: var(--c-gold-pale);
+    border: 1px solid var(--c-gold-lt); border-radius: 100px;
+    padding: 3px 11px; cursor: pointer; margin-left: auto;
+    transition: background var(--t), color var(--t);
+  }
+  .gt-allbtn:hover { background: var(--c-gold-lt); color: var(--c-white); }
+
+  .gt-scroll {
+    overflow-x: auto; overflow-y: hidden;
+    background: var(--c-white); border: 1px solid var(--c-border);
+    border-radius: var(--r-lg);
+  }
+  .gt { --lbl: 250px; min-width: 1180px; }
+
+  /* --- ヘッダ --- */
+  .gt-head { display: flex; border-bottom: 1px solid var(--c-border); background: var(--c-paper); }
+  .gt-headlabel {
+    width: var(--lbl); flex: none;
+    font-family: var(--f-en); font-size: 10px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--c-ink-4);
+    display: flex; align-items: flex-end; padding: 0 var(--sp-4) 7px;
+    border-right: 1px solid var(--c-border);
+  }
+  .gt-headtrack { position: relative; flex: 1; height: 50px; }
+  .gt-yr {
+    position: absolute; top: 6px; height: 16px;
+    font-family: var(--f-en); font-size: 10px; font-weight: 500;
+    letter-spacing: 0.14em; color: var(--c-ink-3);
+    text-align: center; line-height: 16px;
+    border-bottom: 1px solid var(--c-border);
+  }
+  .gt-mo {
+    position: absolute; top: 28px; height: 18px;
+    font-family: var(--f-en); font-size: 10px; color: var(--c-ink-4);
+    text-align: center; line-height: 18px; letter-spacing: 0.04em;
+  }
+  .gt-mo.gt-mo-q { color: var(--c-ink); font-weight: 700; }
+
+  /* --- 本体 --- */
+  .gt-body { position: relative; }
+  .gt-grid, .gt-deps {
+    position: absolute; top: 0; bottom: 0; left: var(--lbl); right: 0;
+    pointer-events: none;
+  }
+  .gt-grid { z-index: 0; }
+  .gt-deps { z-index: 2; }
+  .gt-gl { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--c-border); }
+
+  /* --- グループ（折りたたみ） --- */
+  .gt-block { position: relative; z-index: 1; }
+  .gt-group {
+    display: flex; width: 100%; height: 32px; align-items: stretch;
+    background: var(--c-surface); border: none; border-top: 1px solid var(--c-border);
+    padding: 0; cursor: pointer; font: inherit; text-align: left;
+  }
+  .gt-group:hover { background: #EDEDE8; }
+  .gt-group:focus-visible { outline: 2px solid var(--c-ink); outline-offset: -2px; }
+  .gt-glabel {
+    width: var(--lbl); flex: none;
+    display: flex; align-items: center; gap: 7px;
+    padding: 0 var(--sp-4);
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--c);
+  }
+  .gt-glabel em {
+    font-style: normal; font-family: var(--f-en); font-size: 9.5px;
+    letter-spacing: 0.08em; color: var(--c-ink-4); font-weight: 400; margin-left: 2px;
+  }
+  .gt-chev {
+    width: 0; height: 0; flex: none;
+    border-left: 5px solid var(--c);
+    border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+    transform: rotate(90deg); transition: transform var(--t);
+  }
+  .gt-block.collapsed .gt-chev { transform: rotate(0deg); }
+  .gt-gtrack { position: relative; flex: 1; }
+  .gt-rollup {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    height: 7px; border-radius: 4px; background: var(--c);
+    opacity: 0; transition: opacity var(--t);
+  }
+  .gt-block.collapsed .gt-rollup { opacity: .38; }
+  .gt-block.collapsed .gt-rows { display: none; }
+
+  /* --- 行 --- */
+  .gt-row {
+    position: relative; height: 36px; display: flex;
+    box-shadow: inset 0 -1px 0 #F2F2EE;
+  }
+  .gt-row:hover { background: rgba(138,171,186,0.07); }
+  .gt-label {
+    width: var(--lbl); flex: none;
+    display: flex; align-items: center;
+    padding: 0 var(--sp-3) 0 30px;
+    font-size: 11.5px; color: var(--c-ink-2); letter-spacing: 0.02em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    border-right: 1px solid var(--c-border);
+  }
+  .gt-star .gt-label { font-weight: 700; color: var(--c-ink); }
+  .gt-track { position: relative; flex: 1; }
+
+  .gt-bar {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    height: 14px; min-width: 8px;
+    background: var(--c); border: none; border-radius: 4px;
+    padding: 0; cursor: pointer; font: inherit;
+    box-shadow: 0 0 0 2px var(--c-white);
+    transition: filter var(--t), height var(--t);
+  }
+  .gt-bar:hover { filter: brightness(1.15); height: 18px; }
+  .gt-bar:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }
+  .gt-ev {
+    height: 22px; min-width: 11px; border-radius: 3px;
+    box-shadow: 0 0 0 2px var(--c-white), 0 1px 4px rgba(0,0,0,0.16);
+  }
+  .gt-ev:hover { height: 26px; }
+  .gt-msb {
+    height: 14px; min-width: 12px; border-radius: 3px;
+    background: var(--c-white); box-shadow: inset 0 0 0 3px var(--c);
+  }
+  .gt-msb:hover { height: 16px; }
+  .gt-dash { background: transparent; box-shadow: none; border: 1.5px dashed var(--c); height: 20px; }
+  .gt-dash:hover { height: 22px; background: rgba(0,0,0,0.02); }
+
+  .gt-bl {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    font-size: 10.5px; letter-spacing: 0.03em; white-space: nowrap;
+    pointer-events: none; color: var(--c-ink-2);
+  }
+  .gt-bl-in { color: var(--c-white); font-weight: 500; padding-left: 9px; overflow: hidden; text-overflow: ellipsis; }
+  .gt-bl-right { margin-left: 9px; }
+  .gt-bl-left  { margin-right: 9px; }
+  .gt-star .gt-bl { font-weight: 700; color: var(--c-ink); }
+  .gt-star .gt-bl-in { color: var(--c-white); }
+
+  /* --- 依存線（JSで描画） --- */
+  .gt-dep-v { position: absolute; width: 0; border-left: 1.5px dashed var(--dc); opacity: .6; }
+  .gt-dep-h { position: absolute; height: 0; border-top: 1.5px dashed var(--dc); opacity: .6; }
+  .gt-dep-a {
+    position: absolute; width: 0; height: 0;
+    border-left: 7px solid var(--dc);
+    border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent;
+    transform: translateY(-4.5px);
+  }
+
+  .gt-today {
+    position: absolute; top: 0; bottom: 0; width: 0; z-index: 4;
+    pointer-events: none; border-left: 2px dotted var(--c-urgent);
+    margin-left: 250px;
+  }
+  .gt-today::before {
+    content: 'TODAY'; position: absolute; top: 2px; left: 5px;
+    font-family: var(--f-en); font-size: 8.5px; letter-spacing: 0.14em;
+    color: var(--c-urgent); background: var(--c-white); padding: 0 3px;
+  }
+
+  .gt-foot { margin-top: var(--sp-3); font-size: 11px; line-height: 1.75; color: var(--c-ink-3); }
+
+  /* --- モーダル --- */
+  .gt-modal { max-width: 560px; }
+  .gt-m-cat {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
+    color: var(--c); margin-bottom: var(--sp-2);
+  }
+  .gt-m-cat i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+  .gt-m-meta {
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3);
+    padding: var(--sp-3) 0; margin-bottom: var(--sp-4);
+    border-top: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border);
+  }
+  .gt-m-meta span {
+    display: block; font-family: var(--f-en); font-size: 9px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-ink-4);
+    margin-bottom: 2px;
+  }
+  .gt-m-meta strong { font-size: 12.5px; font-weight: 500; color: var(--c-ink); line-height: 1.5; }
+  .gt-m-sec { margin-bottom: var(--sp-4); }
+  .gt-m-sec h4 {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
+    color: var(--c-ink-4); margin-bottom: var(--sp-2);
+  }
+  .gt-m-sec ul { margin: 0; padding-left: 16px; }
+  .gt-m-sec li {
+    font-size: 12px; line-height: 1.8; color: var(--c-ink-2);
+    margin-bottom: 5px; letter-spacing: 0.02em;
+  }
+  .gt-m-sec li::marker { color: var(--c-gold); }
+  .gt-m-risk { background: var(--c-surface); border-radius: var(--r-md); padding: var(--sp-3); margin-bottom: 0; }
+  .gt-m-risk li::marker { color: var(--c-warn); }
+  .gt-m-risk h4 { color: var(--c-warn); }
 </style>
+
+
+
 </head>
 <body>
 
@@ -805,8 +1138,8 @@
     <div class="subtitle">Slack #int-engineko-コアメンバー / #06-engineko-all から自動生成</div>
   </div>
   <div class="date-badge">
-    <strong>2026年7月3日（金）</strong>
-    直近更新: 本日（7/2・7/3報告ベース・全員提出）
+    <strong>2026年7月31日（金）</strong>
+    直近更新: 本日（7/30報告ベース・全員提出）
   </div>
 </header>
 
@@ -814,17 +1147,17 @@
 <div class="kpi-row">
   <div class="kpi red">
     <div class="label">🔴 緊急タスク</div>
-    <div class="value">2</div>
+    <div class="value">6</div>
     <div class="sub">今週中に対応必須</div>
   </div>
   <div class="kpi yellow">
     <div class="label">🟡 進行中</div>
-    <div class="value">10</div>
+    <div class="value">7</div>
     <div class="sub">アクションが必要</div>
   </div>
   <div class="kpi green">
     <div class="label">✅ 完了</div>
-    <div class="value">12</div>
+    <div class="value">13</div>
     <div class="sub">直近で完了済み</div>
   </div>
   <div class="kpi blue">
@@ -832,6 +1165,430 @@
     <div class="value">7</div>
     <div class="sub">確定 + 調整中</div>
   </div>
+</div>
+
+<!-- GANTT SECTION -->
+<div class="section-title">📅 SCHEDULE <span class="jp">— 展示ガントチャート（2026年8月 〜 2028年1月）</span></div>
+<div class="gt-wrap">
+  <div class="gt-legend">
+    <span class="gt-lg"><i style="background:#0E6D97"></i>展示</span>
+    <span class="gt-lg"><i style="background:#A8781A"></i>補助事業</span>
+    <span class="gt-lg"><i style="background:#8A57C4"></i>準備・供給</span>
+    <span class="gt-lg"><i style="background:#12855C"></i>販売・成果</span>
+    <span class="gt-lg gt-sep"><i class="ev"></i>展示（イベント）</span>
+    <span class="gt-lg"><i class="dep"></i>依存関係</span>
+    <span class="gt-lg"><i class="today"></i>本日</span>
+    <button class="gt-allbtn" onclick="gtToggleAll()" id="gt-allbtn">すべて展開</button>
+    <span class="gt-lg gt-hint">バーをクリックで詳細</span>
+  </div>
+  <div class="gt-scroll"><div class="gt">
+    <div class="gt-head">
+      <div class="gt-headlabel">実施項目</div>
+      <div class="gt-headtrack">
+        <div class="gt-yr" style="left:0.000%;width:27.920%">2026年</div>
+        <div class="gt-yr" style="left:27.920%;width:66.606%">2027年</div>
+        <div class="gt-yr" style="left:94.526%;width:5.657%">2028年</div>
+        <div class="gt-mo" style="left:0.000%;width:5.657%">8</div>
+        <div class="gt-mo" style="left:5.657%;width:5.474%">9</div>
+        <div class="gt-mo gt-mo-q" style="left:11.131%;width:5.657%">10</div>
+        <div class="gt-mo" style="left:16.788%;width:5.474%">11</div>
+        <div class="gt-mo" style="left:22.263%;width:5.657%">12</div>
+        <div class="gt-mo gt-mo-q" style="left:27.920%;width:5.657%">1</div>
+        <div class="gt-mo" style="left:33.577%;width:5.109%">2</div>
+        <div class="gt-mo" style="left:38.686%;width:5.657%">3</div>
+        <div class="gt-mo gt-mo-q" style="left:44.343%;width:5.474%">4</div>
+        <div class="gt-mo" style="left:49.818%;width:5.657%">5</div>
+        <div class="gt-mo" style="left:55.474%;width:5.474%">6</div>
+        <div class="gt-mo gt-mo-q" style="left:60.949%;width:5.657%">7</div>
+        <div class="gt-mo" style="left:66.606%;width:5.657%">8</div>
+        <div class="gt-mo" style="left:72.263%;width:5.474%">9</div>
+        <div class="gt-mo gt-mo-q" style="left:77.737%;width:5.657%">10</div>
+        <div class="gt-mo" style="left:83.394%;width:5.474%">11</div>
+        <div class="gt-mo" style="left:88.869%;width:5.657%">12</div>
+        <div class="gt-mo gt-mo-q" style="left:94.526%;width:5.657%">1</div>
+      </div>
+    </div>
+    <div class="gt-body">
+      <div class="gt-grid">
+        <div class="gt-gl" style="left:11.131%"></div>
+        <div class="gt-gl" style="left:27.920%"></div>
+        <div class="gt-gl" style="left:44.343%"></div>
+        <div class="gt-gl" style="left:60.949%"></div>
+        <div class="gt-gl" style="left:77.737%"></div>
+        <div class="gt-gl" style="left:94.526%"></div>
+      </div>
+      <div class="gt-deps" id="gt-deps"></div>
+      <div class="gt-today" style="left:4.015%"></div>
+      <div class="gt-block" data-cat="exh" style="--c:#0E6D97">
+        <button class="gt-group" onclick="gtToggle(this)" aria-expanded="true">
+          <span class="gt-glabel"><i class="gt-chev"></i>展示<em>5件</em></span>
+          <span class="gt-gtrack"><span class="gt-rollup" style="left:10.584%;width:84.489%"></span></span>
+        </button>
+        <div class="gt-rows">
+          <div class="gt-row">
+            <div class="gt-label" title="①HAMACHO HOTEL TOKYO">①HAMACHO HOTEL TOKYO</div>
+            <div class="gt-track">
+              <button class="gt-bar gt-ev" style="left:10.584%;width:0.550%" data-id="exh-hamacho" data-s="10.584" data-e="10.949" aria-label="①HAMACHO HOTEL TOKYO"></button>
+              <span class="gt-bl gt-bl-right" style="left:10.949%">①HAMACHO ¥130,000</span>
+            </div>
+          </div>
+          <div class="gt-row gt-star">
+            <div class="gt-label" title="②GINZA SIX（初売り）">②GINZA SIX（初売り）</div>
+            <div class="gt-track">
+              <button class="gt-bar gt-ev" style="left:28.285%;width:0.550%" data-id="exh-g6" data-s="28.285" data-e="28.650" aria-label="②GINZA SIX（初売り）"></button>
+              <span class="gt-bl gt-bl-right" style="left:28.650%">②GINZA SIX ¥1,650,000 ★</span>
+            </div>
+          </div>
+          <div class="gt-row">
+            <div class="gt-label" title="③NEW ENERGY TOKYO 2027">③NEW ENERGY TOKYO 2027</div>
+            <div class="gt-track">
+              <button class="gt-bar gt-ev" style="left:34.124%;width:0.550%" data-id="exh-ne" data-s="34.124" data-e="34.489" aria-label="③NEW ENERGY TOKYO 2027"></button>
+              <span class="gt-bl gt-bl-right" style="left:34.489%">③NEW ENERGY ¥280,000</span>
+            </div>
+          </div>
+          <div class="gt-row">
+            <div class="gt-label" title="④仁和寺（GW）">④仁和寺（GW）</div>
+            <div class="gt-track">
+              <button class="gt-bar gt-ev" style="left:49.453%;width:2.555%" data-id="exh-ninna" data-s="49.453" data-e="52.007" aria-label="④仁和寺（GW）"></button>
+              <span class="gt-bl gt-bl-right" style="left:52.007%">④仁和寺 ¥900,000</span>
+            </div>
+          </div>
+          <div class="gt-row">
+            <div class="gt-label" title="⑤GINZA SIX 2028初売り（検討）">⑤GINZA SIX 2028初売り（検討）</div>
+            <div class="gt-track">
+              <button class="gt-bar gt-ev gt-dash" style="left:94.708%;width:0.550%" data-id="exh-g6b" data-s="94.708" data-e="95.073" aria-label="⑤GINZA SIX 2028初売り（検討）"></button>
+              <span class="gt-bl gt-bl-left" style="right:5.292%">⑤2028初売り（検討中）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gt-block collapsed" data-cat="sub" style="--c:#A8781A">
+        <button class="gt-group" onclick="gtToggle(this)" aria-expanded="false">
+          <span class="gt-glabel"><i class="gt-chev"></i>補助事業<em>3件</em></span>
+          <span class="gt-gtrack"><span class="gt-rollup" style="left:7.664%;width:53.102%"></span></span>
+        </button>
+        <div class="gt-rows">
+          <div class="gt-row">
+            <div class="gt-label" title="交付決定（想定）">交付決定（想定）</div>
+            <div class="gt-track">
+              <button class="gt-bar gt-msb" style="left:7.664%;width:1.095%" data-id="sub-kofu" data-s="7.664" data-e="8.759" aria-label="交付決定（想定）"></button>
+              <span class="gt-bl gt-bl-right" style="left:8.759%">9月半ば</span>
+            </div>
+          </div>
+          <div class="gt-row">
+            <div class="gt-label" title="補助事業 実施期間">補助事業 実施期間</div>
+            <div class="gt-track">
+              <button class="gt-bar" style="left:8.212%;width:52.555%" data-id="sub-term" data-s="8.212" data-e="60.766" aria-label="補助事業 実施期間"></button>
+              <span class="gt-bl gt-bl-in" style="left:8.212%;width:52.555%">補助事業 実施期間（2026/9 – 2027/6）</span>
+            </div>
+          </div>
+          <div class="gt-row">
+            <div class="gt-label" title="実績報告書 提出">実績報告書 提出</div>
+            <div class="gt-track">
+              <button class="gt-bar gt-msb" style="left:58.942%;width:1.825%" data-id="sub-report" data-s="58.942" data-e="60.766" aria-label="実績報告書 提出"></button>
+              <span class="gt-bl gt-bl-right" style="left:60.766%">6月末</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gt-block collapsed" data-cat="prep" style="--c:#8A57C4">
+        <button class="gt-group" onclick="gtToggle(this)" aria-expanded="false">
+          <span class="gt-glabel"><i class="gt-chev"></i>準備・供給<em>4件</em></span>
+          <span class="gt-gtrack"><span class="gt-rollup" style="left:5.657%;width:42.153%"></span></span>
+        </button>
+        <div class="gt-rows">
+          <div class="gt-row gt-star">
+            <div class="gt-label" title="仁和寺 合意形成・門跡監修">仁和寺 合意形成・門跡監修</div>
+            <div class="gt-track">
+              <button class="gt-bar" style="left:5.657%;width:27.737%" data-id="prep-ninna" data-s="5.657" data-e="33.394" aria-label="仁和寺 合意形成・門跡監修"></button>
+              <span class="gt-bl gt-bl-in" style="left:5.657%;width:27.737%">仁和寺 合意形成・門跡監修 ★</span>
+            </div>
+          </div>
+          <div class="gt-row">
+            <div class="gt-label" title="ECサイト多言語化（英・仏）">ECサイト多言語化（英・仏）</div>
+            <div class="gt-track">
+              <button class="gt-bar" style="left:11.131%;width:16.606%" data-id="prep-ec" data-s="11.131" data-e="27.737" aria-label="ECサイト多言語化（英・仏）"></button>
+              <span class="gt-bl gt-bl-right" style="left:27.737%">EC多言語化（英・仏）</span>
+            </div>
+          </div>
+          <div class="gt-row gt-star">
+            <div class="gt-label" title="GINZA SIX向け 在庫積み増し（45体）">GINZA SIX向け 在庫積み増し（45体）</div>
+            <div class="gt-track">
+              <button class="gt-bar" style="left:11.131%;width:16.606%" data-id="prep-stock" data-s="11.131" data-e="27.737" aria-label="GINZA SIX向け 在庫積み増し（45体）"></button>
+              <span class="gt-bl gt-bl-right" style="left:27.737%">在庫積み増し 45体 ★</span>
+            </div>
+          </div>
+          <div class="gt-row">
+            <div class="gt-label" title="仁和寺モデル 試作・制作">仁和寺モデル 試作・制作</div>
+            <div class="gt-track">
+              <button class="gt-bar" style="left:27.920%;width:19.891%" data-id="prep-model" data-s="27.920" data-e="47.810" aria-label="仁和寺モデル 試作・制作"></button>
+              <span class="gt-bl gt-bl-right" style="left:47.810%">仁和寺モデル 試作・制作</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gt-block" data-cat="sale" style="--c:#12855C">
+        <button class="gt-group" onclick="gtToggle(this)" aria-expanded="true">
+          <span class="gt-glabel"><i class="gt-chev"></i>販売・成果<em>4件</em></span>
+          <span class="gt-gtrack"><span class="gt-rollup" style="left:0.000%;width:100.000%"></span></span>
+        </button>
+        <div class="gt-rows">
+          <div class="gt-row gt-star">
+            <div class="gt-label" title="B2B 5社開拓（国内・欧州）">B2B 5社開拓（国内・欧州）</div>
+            <div class="gt-track">
+              <button class="gt-bar" style="left:0.000%;width:49.635%" data-id="sale-eu" data-s="0.000" data-e="49.635" aria-label="B2B 5社開拓（国内・欧州）"></button>
+              <span class="gt-bl gt-bl-in" style="left:0.000%;width:49.635%">B2B 5社開拓 ¥400万（国内・欧州）★</span>
+            </div>
+          </div>
+          <div class="gt-row">
+            <div class="gt-label" title="卸受注 → 納品">卸受注 → 納品</div>
+            <div class="gt-track">
+              <button class="gt-bar" style="left:34.672%;width:14.964%" data-id="sale-oroshi" data-s="34.672" data-e="49.635" aria-label="卸受注 → 納品"></button>
+              <span class="gt-bl gt-bl-right" style="left:49.635%">卸受注 → 納品</span>
+            </div>
+          </div>
+          <div class="gt-row gt-star">
+            <div class="gt-label" title="第2期末 判定（初年度¥1,000万）">第2期末 判定（初年度¥1,000万）</div>
+            <div class="gt-track">
+              <button class="gt-bar gt-msb" style="left:48.540%;width:1.095%" data-id="sale-fy" data-s="48.540" data-e="49.635" aria-label="第2期末 判定（初年度¥1,000万）"></button>
+              <span class="gt-bl gt-bl-right" style="left:49.635%">4月末 判定 ★</span>
+            </div>
+          </div>
+          <div class="gt-row">
+            <div class="gt-label" title="第3期（¥3,000万へ）">第3期（¥3,000万へ）</div>
+            <div class="gt-track">
+              <button class="gt-bar" style="left:49.818%;width:50.182%" data-id="sale-fy3" data-s="49.818" data-e="100.000" aria-label="第3期（¥3,000万へ）"></button>
+              <span class="gt-bl gt-bl-in" style="left:49.818%;width:50.182%">第3期（3年目 ¥3,000万を目指す期間）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="gt-foot">★＝計画のボトルネック。矢印は依存関係（前の作業が終わらないと次が成立しない）。グループ名をクリックで開閉でき、折りたたみ時は期間の要約バーを表示する。④仁和寺は第2期末（4/30）より右にあるため、初年度¥1,000万には寄与しない。</div>
+</div>
+
+<div id="gt-modal" class="history-modal-overlay">
+  <div class="history-modal gt-modal">
+    <button class="history-close" onclick="gtClose()">×</button>
+    <div class="gt-m-cat"><i></i><span id="gt-m-cat"></span></div>
+    <div class="history-title" id="gt-m-title"></div>
+    <div class="history-subtitle" id="gt-m-term"></div>
+    <div class="gt-m-meta">
+      <div><span>費用</span><strong id="gt-m-cost"></strong></div>
+      <div><span>役割</span><strong id="gt-m-role"></strong></div>
+    </div>
+    <div class="gt-m-sec"><h4>根拠・前提</h4><ul id="gt-m-facts"></ul></div>
+    <div class="gt-m-sec gt-m-risk"><h4>論点・リスク</h4><ul id="gt-m-risks"></ul></div>
+  </div>
+</div>
+<script>
+var GT_DATA = {"exh-hamacho": {"cat": "展示", "color": "#0E6D97", "title": "①HAMACHO HOTEL TOKYO", "term": "2026年9月末・1日", "cost": "¥130,000", "role": "招待制の新色モデル発表会（既存顧客の深耕）", "facts": ["東京・日本橋浜町。UDS運営、「ホテルからクラフトが生まれる」を掲げるクラフト特化型ホテル。", "内装は装飾を抑えプロダクトを引き立てる設計。工芸文脈の展示との親和性が高い。", "4展示で最小の費用。新色の反応を検証し②の品揃え・訴求に反映する起点。"], "risks": ["交付決定（9月半ば想定）が間に合わないと補助対象外になる。"]}, "exh-g6": {"cat": "展示", "color": "#0E6D97", "title": "②GINZA SIX（初売り）", "term": "2027年1月3日 – 5日（3日間）", "cost": "¥1,650,000（予算の56%）", "role": "初売り期間の新色モデル発表・購買促進", "facts": ["銀座エリア最大級の商業施設。「Where Luxury Begins」。能楽堂・大型アートを備える商業×文化の複合拠点。", "会員売上の約47%を30代以下が占め、若年富裕層の支持が厚い。1階に免税・外貨両替・観光案内。", "招き猫にとって正月は本質的な需要期。「新年に縁起を新調する」動機が最も働く3日間。"], "risks": ["当社にとって初出展。過去実績がなく、¥1,650,000は完全な未知数への投資になる。", "損益分岐は約45体＝1日15体。自社ベンチマーク（50名で4体＝成約8%）だと3日で500名超の実接客が必要。", "日割り ¥550,000/日 は4展示で突出（③¥93,000／④¥64,000）。区画・プランの圧縮余地を当たる価値がある。"]}, "exh-ne": {"cat": "展示", "color": "#0E6D97", "title": "③NEW ENERGY TOKYO 2027", "term": "2027年2月4日 – 6日（3日間）", "cost": "¥280,000（6㎡スペースプラン）", "role": "海外バイヤー・卸販路の開拓", "facts": ["新宿住友ビル三角広場。約200組が出展する国内最大級のクリエイション見本市。", "来場約10,000名のうち約55%がビジネス関係者（小売30%・メーカー13%・デザイナー10%）。", "初日2/4はビジネス来場者限定日。韓国・台湾・香港など東アジアからの訪日客も主要ターゲット。"], "risks": ["成果は②の販売実績と④仁和寺の「決定」が揃っているかで大きく変わる（依存線）。", "費用対効果は4展示で最良。②を圧縮するならこちらを厚くする選択肢がある。"]}, "exh-ninna": {"cat": "展示", "color": "#0E6D97", "title": "④仁和寺（GW）", "term": "2027年5月 GW時期・2週間（詳細調整中）", "cost": "¥900,000", "role": "インバウンド認知獲得とブランド価値の確立", "facts": ["仁和4年（888年）創建の日本初の門跡寺院、真言宗御室派総本山。世界遺産、金堂は国宝。", "『寛平御記』＝日本最古の飼い猫（黒猫）の記録。黒猫の陶器であるENGINEKOと物語が直結する。", "日割り ¥64,000 は4展示で最安。世界遺産での展示実績は欧州B2B（€800）の価格の裏付けになる。"], "risks": ["第2期末（4/30）より後ろにあるため、初年度¥1,000万の売上には寄与しない。効くのは第3期。", "日程・条件が未確定のまま補助対象経費の30%を占めている。代替会場の用意が要る。"]}, "exh-g6b": {"cat": "展示", "color": "#0E6D97", "title": "⑤GINZA SIX 2028初売り（検討）", "term": "2028年1月（検討中）", "cost": "未定", "role": "②を第3期へ後ろ倒しする案の受け皿", "facts": ["①③④の結果と、②を実施した場合の実績を見てから判断する想定。", "第3期は仁和寺の物語資産と卸販路が効いてくるため、同じ会場でも前提条件が変わる。"], "risks": ["補助事業期間（〜2027/6）の外にあるため、実施する場合は自社資金または別の補助制度になる。"]}, "sub-kofu": {"cat": "補助事業", "color": "#A8781A", "title": "交付決定（想定）", "term": "2026年9月半ば（想定）", "cost": "—", "role": "補助事業のスタート地点", "facts": ["交付決定前に発生した経費は原則として補助対象外。", "①HAMACHO（9月末）はこの決定が間に合う前提で補助対象に含めている。"], "risks": ["決定が9月末を過ぎると HAMACHO ¥130,000 が対象外になり、補助対象は3展示・¥2,830,000 に減る。"]}, "sub-term": {"cat": "補助事業", "color": "#A8781A", "title": "補助事業 実施期間", "term": "2026年9月 – 2027年6月", "cost": "対象経費 ¥2,960,000", "role": "4展示すべてをこの期間内に実施する", "facts": ["内訳：①¥130,000／②¥1,650,000／③¥280,000／④¥900,000。", "予算の56%が②GINZA SIXに集中している。"], "risks": ["補助金は原則あと払い。¥2,960,000を全額いったん自社で立て替える必要がある。", "デザイン事業の営業利益が年¥500万規模のため、ほぼ1年分の利益が運転資金として拘束される。"]}, "sub-report": {"cat": "補助事業", "color": "#A8781A", "title": "実績報告書 提出", "term": "2027年6月", "cost": "—", "role": "補助事業の締め", "facts": ["ここまでに4展示すべての実施と支払いが完了している必要がある。"], "risks": ["④仁和寺（5月・詳細未定）がずれ込むと報告に間に合わない。代替会場を用意しておきたい。"]}, "prep-ninna": {"cat": "準備・供給", "color": "#8A57C4", "title": "仁和寺 合意形成・門跡監修", "term": "2026年9月 – 2027年1月", "cost": "—", "role": "④の実施許諾と、③で使う「決定」カードの獲得", "facts": ["提案資料（仁和寺_提案_目次案.md）は作成済み。訴求軸は①門跡寺院としての格 ②文化発信・インバウンド。", "宇多天皇『寛平御記』の黒猫＝日本最古の飼い猫の記録。寺側も黒猫グッズで若年層との接点を求めている。"], "risks": ["隠れたクリティカルパス。実施は5月でも『決定』を1月までに出せれば、③NEW ENERGYの商談で最強のカードになる。", "逆にここが2月以降にずれると、③は②の販売実績だけで戦うことになる。"]}, "prep-ec": {"cat": "準備・供給", "color": "#8A57C4", "title": "ECサイト多言語化（英・仏）", "term": "2026年10月 – 12月", "cost": "補助対象（別枠）", "role": "④と欧州B2Bの受け皿づくり", "facts": ["engineko.com。実装仕様は ENGINEKO_多言語化_実装仕様.md に既にある。"], "risks": ["②GINZA SIX（1月）の前に立ち上げないと、初売りで得た関心をECで受け止められない。"]}, "prep-stock": {"cat": "準備・供給", "color": "#8A57C4", "title": "GINZA SIX向け 在庫積み増し（45体）", "term": "2026年10月 – 12月", "cost": "製造原価（自社）", "role": "②で売る在庫を先に作る", "facts": ["②の出展費 ¥1,650,000 の損益分岐は粗利率70%で約45体＝1日15体。", "つまり1月の時点で45体を棚に置いておく必要がある。売れてから作るのでは間に合わない。"], "risks": ["最大の制約条件。初回出荷30個・金ライン月10個ペースから見ると、月産17体は現在の2〜3倍。", "フジコウ（富山）の月産上限が確認できていない。ここが届かないなら②の規模自体を見直す必要がある。", "10〜12月に現金を在庫へ変えるため、キャッシュが最も薄くなる時期と重なる。"]}, "prep-model": {"cat": "準備・供給", "color": "#8A57C4", "title": "仁和寺モデル 試作・制作", "term": "2027年1月 – 4月", "cost": "製造原価（自社）", "role": "④で授与する限定モデルの制作", "facts": ["黒猫・赤首輪・緑目。御室桜／金箔／五重塔のモチーフ。門跡監修フローを通す。", "佐野鍍金（金・プラチナ加工）、フジコウ（本生産）との連携が前提。"], "risks": ["監修の往復が読めない。1月の合意形成完了から逆算すると制作期間は実質3か月半しかない。"]}, "sale-eu": {"cat": "販売・成果", "color": "#12855C", "title": "B2B 5社開拓（国内・欧州）", "term": "通年 → 第2期末", "cost": "目標 ¥400万", "role": "初年度売上の約4割を担う卸口座づくり", "facts": ["product-info.md の当初目標は「欧州5社・約400万円」だが、欧州だけで5社は現実的でないため、国内のセレクトショップ・ギャラリーを含めた B2B 計5社 に置き換える。", "主要な獲得チャネルは③NEW ENERGY TOKYO（来場約1万名・うち約55%がバイヤー、初日はバイヤー限定日）。", "国内展示 ¥550万 ＋ B2B ¥400万 ＝ ¥950万 で、初年度目標¥1,000万にほぼ届く。"], "risks": ["単価が大きく違う。欧州B2B €800（≈¥128,000）に対し国内卸は¥33,000前後で約4倍差。国内比率が上がるほど¥400万に必要な体数が増える（全て国内卸なら約121体）。", "この¥400万が計画書に一行も書かれていないため、審査上は売上根拠が半分しかないように見える。", "内外価格差の整理が必要。限定・コラボラインを上位ラインとして分けるのが現実的。"]}, "sale-oroshi": {"cat": "販売・成果", "color": "#12855C", "title": "卸受注 → 納品", "term": "2027年2月 – 4月", "cost": "—", "role": "③の商談を売上に変える", "facts": ["想定：商談20件 → 60体 × 卸単価¥33,000 ＝ 約¥198万。", "納品が4月中に終われば第2期（初年度）の売上に載る。"], "risks": ["納品が5月にずれると初年度目標から外れる。生産能力とバッティングしやすい時期。"]}, "sale-fy": {"cat": "販売・成果", "color": "#12855C", "title": "第2期末 判定（初年度¥1,000万）", "term": "2027年4月末", "cost": "目標 売上¥1,000万／営業利益¥500万", "role": "ENGINEKO事業 初年度の着地点", "facts": ["第1期は2025年5月〜2026年4月。したがって初年度＝第2期＝2026年5月〜2027年4月。", "積み上げ：EC・既存POPUP ¥165万＋①¥55万＋年末EC・法人ギフト ¥138万＋②¥248万＋卸 ¥198万＋欧州 ¥400万 ＝ 約¥1,204万。"], "risks": ["④仁和寺（5月）はこの線より右にあり、初年度売上には含まれない。", "上記の積み上げは年間200体＝月17体の生産を前提にしている。"]}, "sale-fy3": {"cat": "販売・成果", "color": "#12855C", "title": "第3期（¥3,000万へ）", "term": "2027年5月 –", "cost": "3年目目標 ¥3,000万", "role": "仁和寺の資産と卸販路が効いてくる期間", "facts": ["④仁和寺の物語・世界遺産実績はここから全販路（EC・海外・メディア）へ波及する。", "欧州は2年目に年商1,000万円が目標（product-info.md）。"], "risks": ["⑤2028初売りをやるかどうかの判断がこの期間に入る。"]}};
+var GT_DEPS = [["prep-stock", "exh-g6", "#8A57C4"], ["prep-ninna", "exh-ne", "#8A57C4"], ["exh-g6", "exh-ne", "#0E6D97"], ["exh-ne", "sale-oroshi", "#0E6D97"]];
+
+function gtOpen(id) {
+  var d = GT_DATA[id]; if (!d) return;
+  document.getElementById('gt-m-title').textContent = d.title;
+  document.getElementById('gt-m-term').textContent  = d.term;
+  document.getElementById('gt-m-cost').textContent  = d.cost;
+  document.getElementById('gt-m-role').textContent  = d.role;
+  var c = document.getElementById('gt-m-cat');
+  c.textContent = d.cat;
+  c.parentNode.style.setProperty('--c', d.color);
+  ['facts', 'risks'].forEach(function (k) {
+    var ul = document.getElementById('gt-m-' + k);
+    ul.innerHTML = '';
+    (d[k] || []).forEach(function (t) {
+      var li = document.createElement('li'); li.textContent = t; ul.appendChild(li);
+    });
+  });
+  document.getElementById('gt-modal').classList.add('active');
+}
+function gtClose() { document.getElementById('gt-modal').classList.remove('active'); }
+
+function gtDrawDeps() {
+  var layer = document.getElementById('gt-deps');
+  if (!layer) return;
+  layer.innerHTML = '';
+  var W = layer.offsetWidth;
+  if (!W) return;
+  var lr = layer.getBoundingClientRect();
+
+  function anchor(id, side) {
+    var bar = document.querySelector('.gt-bar[data-id="' + id + '"]');
+    if (!bar) return null;
+    var x = parseFloat(bar.getAttribute(side)) / 100 * W;
+    var y;
+    if (bar.offsetParent) {
+      var br = bar.getBoundingClientRect();
+      y = br.top + br.height / 2 - lr.top;
+    } else {
+      var head = bar.closest('.gt-block').querySelector('.gt-group');
+      var hr = head.getBoundingClientRect();
+      y = hr.top + hr.height / 2 - lr.top;
+    }
+    return { x: x, y: y };
+  }
+
+  GT_DEPS.forEach(function (d) {
+    var a = anchor(d[0], 'data-e'), b = anchor(d[1], 'data-s');
+    if (!a || !b || Math.abs(a.y - b.y) < 2) return;
+    var mk = function (cls, css) {
+      var el = document.createElement('div');
+      el.className = cls;
+      el.style.cssText = css + ';--dc:' + d[2];
+      layer.appendChild(el);
+    };
+    mk('gt-dep-v', 'left:' + a.x + 'px;top:' + Math.min(a.y, b.y) + 'px;height:' + Math.abs(b.y - a.y) + 'px');
+    var w = Math.max(b.x - a.x - 8, 0);
+    mk('gt-dep-h', 'left:' + a.x + 'px;top:' + b.y + 'px;width:' + w + 'px');
+    mk('gt-dep-a', 'left:' + (a.x + w) + 'px;top:' + b.y + 'px');
+  });
+}
+
+function gtToggle(btn) {
+  var blk = btn.closest('.gt-block');
+  blk.classList.toggle('collapsed');
+  btn.setAttribute('aria-expanded', blk.classList.contains('collapsed') ? 'false' : 'true');
+  gtSyncAllBtn();
+  gtDrawDeps();
+}
+function gtSyncAllBtn() {
+  var btn = document.getElementById('gt-allbtn');
+  if (!btn) return;
+  var any = document.querySelectorAll('.gt-block.collapsed').length > 0;
+  btn.textContent = any ? 'すべて展開' : 'すべて折りたたむ';
+}
+function gtToggleAll() {
+  var blocks = document.querySelectorAll('.gt-block');
+  var expand = document.querySelectorAll('.gt-block.collapsed').length > 0;
+  blocks.forEach(function (b) {
+    b.classList.toggle('collapsed', !expand);
+    var g = b.querySelector('.gt-group');
+    if (g) g.setAttribute('aria-expanded', expand ? 'true' : 'false');
+  });
+  gtSyncAllBtn();
+  gtDrawDeps();
+}
+
+document.addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('.gt-bar') : null;
+  if (b) { gtOpen(b.getAttribute('data-id')); return; }
+  if (e.target === document.getElementById('gt-modal')) gtClose();
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') gtClose(); });
+window.addEventListener('resize', gtDrawDeps);
+window.addEventListener('load', function () { gtSyncAllBtn(); gtDrawDeps(); });
+if (document.readyState === 'complete') { gtSyncAllBtn(); gtDrawDeps(); }
+
+</script>
+
+<!-- MILESTONE SECTION -->
+<div class="section-title">🎯 MILESTONE <span class="jp">— 直近の展示マイルストーン（〜2027年5月）</span></div>
+<div class="ms-wrap">
+
+  <div class="ms-head">
+    <div class="ms-lead">
+      4展示は独立したイベントではなく、<strong>接点の質を段階的に引き上げる一連のファネル</strong>として設計。
+      最小投資で検証 → 需要期（正月）に最大投資 → その実績を武器にB2B商談 → 世界遺産の文脈でブランド価値を確立、という順序を取る。
+    </div>
+    <div class="ms-total">
+      <span class="lbl">Total Investment</span>
+      <span class="val">¥2,960,000</span>
+    </div>
+  </div>
+
+  <div class="ms-grid">
+
+    <!-- ① HAMACHO HOTEL -->
+    <div class="ms-card" style="--ms-c:#d4a017;">
+      <div class="ms-phase">Phase 01 ／ 既存顧客の深耕</div>
+      <div class="ms-venue">HAMACHO HOTEL TOKYO</div>
+      <div class="ms-when">2026/9末（東京・日本橋浜町） <span class="dur">／ 1日</span></div>
+      <div class="ms-cost">¥130,000</div>
+      <div class="ms-role">招待制・新色モデル発表をメインとした購買促進会。</div>
+      <div class="ms-tags">
+        <span class="ms-tag warn">招待制</span>
+        <span class="ms-tag">新色発表</span>
+        <span class="ms-tag">LTV向上</span>
+      </div>
+      <div class="ms-why">
+        <span class="why-lbl">Why here</span>
+        「ホテルから工芸が生まれる」を掲げるクラフト特化ホテル。<strong>雑貨でなく工芸として提示できる</strong>都内の希少会場。最小費用で新色の反応を検証し、次のGINZA SIXへ反映する起点。
+      </div>
+    </div>
+
+    <!-- ② GINZA SIX -->
+    <div class="ms-card" style="--ms-c:#e05c5c;">
+      <div class="ms-phase">Phase 02 ／ 国内富裕層への露出</div>
+      <div class="ms-venue">GINZA SIX</div>
+      <div class="ms-when">2027/1/3–5 <span class="dur">／ 3日間</span></div>
+      <div class="ms-cost">¥1,650,000</div>
+      <div class="ms-role">新色モデル発表をメインとした購買促進会。<strong>初売り期間</strong>に実施。</div>
+      <div class="ms-tags">
+        <span class="ms-tag warn">最大投資</span>
+        <span class="ms-tag">初売り</span>
+        <span class="ms-tag">若年富裕層</span>
+      </div>
+      <div class="ms-why">
+        <span class="why-lbl">Why here</span>
+        会員売上の<strong>約47%が30代以下</strong>という若年富裕層基盤。招き猫にとって正月は本質的な需要期であり、年間で最も購買転換率が高い3日間。ここでの実績が後続の商談材料になる。
+      </div>
+    </div>
+
+    <!-- ③ NEW ENERGY -->
+    <div class="ms-card" style="--ms-c:#4a90d9;">
+      <div class="ms-phase">Phase 03 ／ 国内外バイヤー獲得</div>
+      <div class="ms-venue">NEW ENERGY TOKYO 2027</div>
+      <div class="ms-when">2027/2/4–6 <span class="dur">／ 3日間</span></div>
+      <div class="ms-cost">¥280,000</div>
+      <div class="ms-role">海外バイヤー・観光客をメインとした認知獲得・購買促進会。</div>
+      <div class="ms-tags">
+        <span class="ms-tag alt">B2B商談</span>
+        <span class="ms-tag alt">東アジア</span>
+        <span class="ms-tag">卸販路</span>
+      </div>
+      <div class="ms-why">
+        <span class="why-lbl">Why here</span>
+        約200組出展・来場約1万名のうち<strong>約55%がビジネス関係者</strong>。初日はバイヤー限定日。GINZA SIX初売りの実績（直前1月）を携えて臨むことで商談の説得力が最大化。
+      </div>
+    </div>
+
+    <!-- ④ 仁和寺 -->
+    <div class="ms-card" style="--ms-c:#8AABBA;">
+      <div class="ms-phase">Phase 04 ／ 海外・文化文脈での確立</div>
+      <div class="ms-venue">仁和寺</div>
+      <div class="ms-when">2027年5月 GW時期 <span class="dur">／ 2週間</span></div>
+      <div class="ms-cost">¥900,000</div>
+      <div class="ms-role">海外バイヤー・観光客をメインとした認知獲得・新色モデル発表。<span style="color:var(--c-warn);">詳細調整中</span></div>
+      <div class="ms-tags">
+        <span class="ms-tag">世界遺産</span>
+        <span class="ms-tag alt">インバウンド</span>
+        <span class="ms-tag warn">日程未定</span>
+      </div>
+      <div class="ms-why">
+        <span class="why-lbl">Why here</span>
+        創建者・宇多天皇の『寛平御記』は<strong>日本最古の飼い猫（黒猫）の記録</strong>。黒猫の陶器であるENGINEKOにとって、複製不可能な物語を獲得する場。以後の全販路で使える無形資産になる。
+      </div>
+    </div>
+
+  </div>
+
+  <div class="ms-funnel">
+    <div class="ms-funnel-step"><strong>①検証</strong>：少人数深耕で新色の反応を掴む</div>
+    <div class="ms-funnel-step"><strong>②実績</strong>：国内最高格の立地で「売れる」を証明</div>
+    <div class="ms-funnel-step"><strong>③販路</strong>：実績を材料にバイヤーへ卸を開く</div>
+    <div class="ms-funnel-step"><strong>④価値</strong>：文化的権威で海外文脈へ接続</div>
+  </div>
+
+  <div class="ms-foot">
+    <span class="source-badge">補助金 事業計画 連動</span>
+    <span>会場特徴・出展理由の詳細は</span>
+    <a href="ENGINEKO_展示マイルストーン_事業計画用まとめ.pdf" target="_blank">📄 事業計画用まとめ（PDF）</a>
+    <span>／</span>
+    <a href="ENGINEKO_展示マイルストーン_事業計画用まとめ.md" target="_blank">Markdown版</a>
+  </div>
+
 </div>
 
 <!-- TEAM SECTION -->
@@ -846,13 +1603,6 @@
     <div class="member-desc">事業推進のための価値を作る</div>
     <div class="member-task-list">
       <div class="member-task-item">
-        <div class="mtask-dot urgent"></div>
-        <div class="mtask-body">
-          <div class="mtask-text">CBS書類再提出</div>
-          <div class="mtask-date red">今週中</div>
-        </div>
-      </div>
-      <div class="member-task-item">
         <div class="mtask-dot warn"></div>
         <div class="mtask-body">
           <div class="mtask-text">仁和寺イベントの検討</div>
@@ -863,7 +1613,7 @@
         <div class="mtask-dot warn"></div>
         <div class="mtask-body">
           <div class="mtask-text">漆モデルの方針検討</div>
-          <div class="mtask-date">進行中 / 2.5h</div>
+          <div class="mtask-date">進行中</div>
         </div>
       </div>
       <div class="member-task-item">
@@ -876,36 +1626,36 @@
       <div class="member-task-item">
         <div class="mtask-dot ok done"></div>
         <div class="mtask-body">
-          <div class="mtask-text done">中目黒POPUP 参加・運営（搬入から）</div>
-          <div class="mtask-date">完了 / 12h</div>
+          <div class="mtask-text done">CBS搬入</div>
+          <div class="mtask-date">完了 / 4h</div>
         </div>
       </div>
       <div class="member-task-item">
         <div class="mtask-dot ok done"></div>
         <div class="mtask-body">
-          <div class="mtask-text done">insta 更新（テキスト・タグ検討し3本アップ）</div>
-          <div class="mtask-date">完了 / 2.5h</div>
+          <div class="mtask-text done">金箔モデルの受け取り・撮影・レタッチ</div>
+          <div class="mtask-date">完了 / 6h</div>
         </div>
       </div>
       <div class="member-task-item">
         <div class="mtask-dot ok done"></div>
         <div class="mtask-body">
-          <div class="mtask-text done">メンバータスクの検討と整理</div>
+          <div class="mtask-text done">CBS準備（JANコードなど）</div>
+          <div class="mtask-date">完了 / 4h</div>
+        </div>
+      </div>
+      <div class="member-task-item">
+        <div class="mtask-dot ok done"></div>
+        <div class="mtask-body">
+          <div class="mtask-text done">EC刷新</div>
+          <div class="mtask-date">完了 / 3h</div>
+        </div>
+      </div>
+      <div class="member-task-item">
+        <div class="mtask-dot ok done"></div>
+        <div class="mtask-body">
+          <div class="mtask-text done">仁和寺MTG</div>
           <div class="mtask-date">完了 / 1h</div>
-        </div>
-      </div>
-      <div class="member-task-item">
-        <div class="mtask-dot ok done"></div>
-        <div class="mtask-body">
-          <div class="mtask-text done">後日POPUP画像編集</div>
-          <div class="mtask-date">完了 / 1h</div>
-        </div>
-      </div>
-      <div class="member-task-item">
-        <div class="mtask-dot ok done"></div>
-        <div class="mtask-body">
-          <div class="mtask-text done">EC刷新のポイント算出</div>
-          <div class="mtask-date">完了 / 0h</div>
         </div>
       </div>
       <div class="member-task-item">
@@ -918,7 +1668,7 @@
       <div class="member-task-item">
         <div class="mtask-dot ok"></div>
         <div class="mtask-body">
-          <div class="mtask-text">SNSコンテンツ詳細展開・SNS投稿制作</div>
+          <div class="mtask-text">SNSコンテンツ詳細展開・投稿制作</div>
           <div class="mtask-date">今後予定</div>
         </div>
       </div>
@@ -952,7 +1702,7 @@
       </div>
     </div>
     <div class="member-stat">
-      <div class="member-stat-item"><div class="s-num" style="color:#e05c5c;">1</div><div class="s-label">緊急</div></div>
+      <div class="member-stat-item"><div class="s-num" style="color:#e05c5c;">0</div><div class="s-label">緊急</div></div>
       <div class="member-stat-item"><div class="s-num" style="color:#d4a017;">3</div><div class="s-label">進行中</div></div>
       <div class="member-stat-item"><div class="s-num" style="color:#00a878;">5</div><div class="s-label">完了</div></div>
     </div>
@@ -975,64 +1725,50 @@
       <div class="member-task-item">
         <div class="mtask-dot warn"></div>
         <div class="mtask-body">
-          <div class="mtask-text">DRIVEとしての7月以降の動き方の整理</div>
-          <div class="mtask-date">進行中 / 0.5h</div>
-        </div>
-      </div>
-      <div class="member-task-item">
-        <div class="mtask-dot warn"></div>
-        <div class="mtask-body">
-          <div class="mtask-text">SNS投稿用原稿作成</div>
-          <div class="mtask-date">進行中 / 0.1h</div>
+          <div class="mtask-text">Threads投稿文準備</div>
+          <div class="mtask-date">進行中</div>
         </div>
       </div>
       <div class="member-task-item">
         <div class="mtask-dot ok done"></div>
         <div class="mtask-body">
-          <div class="mtask-text done">1on1on1（ダイキさん・中村さん）</div>
+          <div class="mtask-text done">内部コミュニケーション（定例含む）</div>
+          <div class="mtask-date">完了 / 1h</div>
+        </div>
+      </div>
+      <div class="member-task-item">
+        <div class="mtask-dot ok done"></div>
+        <div class="mtask-body">
+          <div class="mtask-text done">Threadsアカウント作成</div>
           <div class="mtask-date">完了 / 0.5h</div>
         </div>
       </div>
       <div class="member-task-item">
-        <div class="mtask-dot ok done"></div>
-        <div class="mtask-body">
-          <div class="mtask-text done">山路さんへの御礼</div>
-          <div class="mtask-date">完了 / 0.1h</div>
-        </div>
-      </div>
-      <div class="member-task-item">
         <div class="mtask-dot ok"></div>
         <div class="mtask-body">
-          <div class="mtask-text">仙台ウェスティンホテルへの接続（友人の友人が従業員・打診）</div>
+          <div class="mtask-text">Threadsリサーチ</div>
           <div class="mtask-date">今後予定</div>
         </div>
       </div>
       <div class="member-task-item">
         <div class="mtask-dot ok"></div>
         <div class="mtask-body">
-          <div class="mtask-text">雅叙園への接続（友人が従業員・打診）</div>
-          <div class="mtask-date">今後予定</div>
-        </div>
-      </div>
-      <div class="member-task-item">
-        <div class="mtask-dot ok"></div>
-        <div class="mtask-body">
-          <div class="mtask-text">青龍荘への接続（打診）</div>
+          <div class="mtask-text">Threads投稿</div>
           <div class="mtask-date">今後予定</div>
         </div>
       </div>
     </div>
     <div class="member-stat">
       <div class="member-stat-item"><div class="s-num" style="color:#e05c5c;">0</div><div class="s-label">緊急</div></div>
-      <div class="member-stat-item"><div class="s-num" style="color:#d4a017;">2</div><div class="s-label">進行中</div></div>
+      <div class="member-stat-item"><div class="s-num" style="color:#d4a017;">1</div><div class="s-label">進行中</div></div>
       <div class="member-stat-item"><div class="s-num" style="color:#00a878;">2</div><div class="s-label">完了</div></div>
     </div>
     <div class="member-hours">
       <div class="h-top">
         <span class="h-label">⏱ 今月累計</span>
-        <span class="h-num">1.2<small>h / 20h</small></span>
+        <span class="h-num">2.8<small>h / 20h</small></span>
       </div>
-      <div class="h-bar-wrap"><div class="h-bar" style="width:6%;background:#4a90d9;"></div></div>
+      <div class="h-bar-wrap"><div class="h-bar" style="width:14%;background:#4a90d9;"></div></div>
     </div>
   </div>
 
@@ -1044,52 +1780,52 @@
     <div class="member-desc">事業の印象を操作・整理する</div>
     <div class="member-task-list">
       <div class="member-task-item">
-        <div class="mtask-dot warn"></div>
+        <div class="mtask-dot urgent"></div>
         <div class="mtask-body">
-          <div class="mtask-text">コミュニティイベント関連リサーチ</div>
-          <div class="mtask-date">進行中 / 3h</div>
+          <div class="mtask-text">CBS納品やりとり → ダイキさんに引継</div>
+          <div class="mtask-date red">今週中</div>
+        </div>
+      </div>
+      <div class="member-task-item">
+        <div class="mtask-dot urgent"></div>
+        <div class="mtask-body">
+          <div class="mtask-text">Threadsアカウント作成</div>
+          <div class="mtask-date red">今週中</div>
+        </div>
+      </div>
+      <div class="member-task-item">
+        <div class="mtask-dot urgent"></div>
+        <div class="mtask-body">
+          <div class="mtask-text">Threadsに関するリサーチ</div>
+          <div class="mtask-date red">今週中</div>
+        </div>
+      </div>
+      <div class="member-task-item">
+        <div class="mtask-dot urgent"></div>
+        <div class="mtask-body">
+          <div class="mtask-text">仁和寺資料確認</div>
+          <div class="mtask-date red">今週中</div>
         </div>
       </div>
       <div class="member-task-item">
         <div class="mtask-dot warn"></div>
         <div class="mtask-body">
-          <div class="mtask-text">CBS契約周りやり取り</div>
+          <div class="mtask-text">DDDARTへの問い合わせ（返信待ち）</div>
           <div class="mtask-date">進行中</div>
         </div>
       </div>
       <div class="member-task-item">
-        <div class="mtask-dot ok done"></div>
+        <div class="mtask-dot warn"></div>
         <div class="mtask-body">
-          <div class="mtask-text done">Open Nakameguro POPUP</div>
-          <div class="mtask-date">完了 / 4h</div>
-        </div>
-      </div>
-      <div class="member-task-item">
-        <div class="mtask-dot ok"></div>
-        <div class="mtask-body">
-          <div class="mtask-text">CBS契約締結後 POPUP日程調整</div>
-          <div class="mtask-date">今後予定</div>
-        </div>
-      </div>
-      <div class="member-task-item">
-        <div class="mtask-dot ok"></div>
-        <div class="mtask-body">
-          <div class="mtask-text">CBS契約締結後 POPUPタスク再整理</div>
-          <div class="mtask-date">今後予定</div>
-        </div>
-      </div>
-      <div class="member-task-item">
-        <div class="mtask-dot ok"></div>
-        <div class="mtask-body">
-          <div class="mtask-text">7/16 WD会参加（コミュニティ勉強）</div>
-          <div class="mtask-date">7/16</div>
+          <div class="mtask-text">良きリール探し</div>
+          <div class="mtask-date">進行中</div>
         </div>
       </div>
     </div>
     <div class="member-stat">
-      <div class="member-stat-item"><div class="s-num" style="color:#e05c5c;">0</div><div class="s-label">緊急</div></div>
+      <div class="member-stat-item"><div class="s-num" style="color:#e05c5c;">4</div><div class="s-label">緊急</div></div>
       <div class="member-stat-item"><div class="s-num" style="color:#d4a017;">2</div><div class="s-label">進行中</div></div>
-      <div class="member-stat-item"><div class="s-num" style="color:#00a878;">1</div><div class="s-label">完了</div></div>
+      <div class="member-stat-item"><div class="s-num" style="color:#00a878;">0</div><div class="s-label">完了</div></div>
     </div>
     <div class="member-hours">
       <div class="h-top">
@@ -1108,52 +1844,45 @@
     <div class="member-desc">事業を移動させる</div>
     <div class="member-task-list">
       <div class="member-task-item">
-        <div class="mtask-dot warn"></div>
+        <div class="mtask-dot ok done"></div>
         <div class="mtask-body">
-          <div class="mtask-text">中目黒POPUPメモまとめて保存</div>
-          <div class="mtask-date">進行中</div>
+          <div class="mtask-text done">内部コミュニケーション（定例含む）</div>
+          <div class="mtask-date">完了 / 1h</div>
         </div>
       </div>
       <div class="member-task-item">
         <div class="mtask-dot ok done"></div>
         <div class="mtask-body">
-          <div class="mtask-text done">Open Nakameguro POPUP</div>
-          <div class="mtask-date">完了 / 9h</div>
-        </div>
-      </div>
-      <div class="member-task-item">
-        <div class="mtask-dot ok done"></div>
-        <div class="mtask-body">
-          <div class="mtask-text done">寺イベリサーチ</div>
+          <div class="mtask-text done">スレッズアカウント作成</div>
           <div class="mtask-date">完了 / 0.5h</div>
         </div>
       </div>
       <div class="member-task-item">
         <div class="mtask-dot ok"></div>
         <div class="mtask-body">
-          <div class="mtask-text">Art Shopping in パリ（来年10月・未定）</div>
+          <div class="mtask-text">リールさがし</div>
           <div class="mtask-date">今後予定</div>
         </div>
       </div>
       <div class="member-task-item">
         <div class="mtask-dot ok"></div>
         <div class="mtask-body">
-          <div class="mtask-text">大丸コンタクト via 重野さん</div>
+          <div class="mtask-text">スレッズ情報収集</div>
           <div class="mtask-date">今後予定</div>
         </div>
       </div>
     </div>
     <div class="member-stat">
       <div class="member-stat-item"><div class="s-num" style="color:#e05c5c;">0</div><div class="s-label">緊急</div></div>
-      <div class="member-stat-item"><div class="s-num" style="color:#d4a017;">1</div><div class="s-label">進行中</div></div>
+      <div class="member-stat-item"><div class="s-num" style="color:#d4a017;">0</div><div class="s-label">進行中</div></div>
       <div class="member-stat-item"><div class="s-num" style="color:#00a878;">2</div><div class="s-label">完了</div></div>
     </div>
     <div class="member-hours">
       <div class="h-top">
         <span class="h-label">⏱ 今月累計</span>
-        <span class="h-num">9.5<small>h / 20h</small></span>
+        <span class="h-num">11.0<small>h / 20h</small></span>
       </div>
-      <div class="h-bar-wrap"><div class="h-bar" style="width:47.5%;background:#00a878;"></div></div>
+      <div class="h-bar-wrap"><div class="h-bar" style="width:55%;background:#00a878;"></div></div>
     </div>
   </div>
 
@@ -1167,22 +1896,29 @@
       <div class="member-task-item">
         <div class="mtask-dot urgent"></div>
         <div class="mtask-body">
-          <div class="mtask-text">仁和寺展開検討</div>
+          <div class="mtask-text">CBSへの運び屋業務</div>
+          <div class="mtask-date red">今週中</div>
+        </div>
+      </div>
+      <div class="member-task-item">
+        <div class="mtask-dot urgent"></div>
+        <div class="mtask-body">
+          <div class="mtask-text">仁和寺への持ち込み企画書作成</div>
           <div class="mtask-date red">今週中</div>
         </div>
       </div>
       <div class="member-task-item">
         <div class="mtask-dot warn"></div>
         <div class="mtask-body">
-          <div class="mtask-text">WebストアのGA周り（分析＋NextAction 明日共有予定）</div>
+          <div class="mtask-text">ものづくり補助金の調査</div>
           <div class="mtask-date">進行中</div>
         </div>
       </div>
       <div class="member-task-item">
         <div class="mtask-dot ok done"></div>
         <div class="mtask-body">
-          <div class="mtask-text done">仁和寺アクション検討・先方とのやり取り</div>
-          <div class="mtask-date">完了 / 0.5h</div>
+          <div class="mtask-text done">仁和寺とのMTG実施・準備・資料作成</div>
+          <div class="mtask-date">完了 / 3.5h</div>
         </div>
       </div>
       <div class="member-task-item">
@@ -1201,7 +1937,7 @@
       </div>
     </div>
     <div class="member-stat">
-      <div class="member-stat-item"><div class="s-num" style="color:#e05c5c;">1</div><div class="s-label">緊急</div></div>
+      <div class="member-stat-item"><div class="s-num" style="color:#e05c5c;">2</div><div class="s-label">緊急</div></div>
       <div class="member-stat-item"><div class="s-num" style="color:#d4a017;">1</div><div class="s-label">進行中</div></div>
       <div class="member-stat-item"><div class="s-num" style="color:#00a878;">1</div><div class="s-label">完了</div></div>
     </div>
@@ -1222,38 +1958,45 @@
     <div class="member-desc">事業推進を加速させる（マーケ／3gatsu）</div>
     <div class="member-task-list">
       <div class="member-task-item">
-        <div class="mtask-dot warn"></div>
+        <div class="mtask-dot ok done"></div>
         <div class="mtask-body">
-          <div class="mtask-text">SNS投稿用原稿作成</div>
-          <div class="mtask-date">進行中</div>
+          <div class="mtask-text done">スレッズ運用戦略まとめ</div>
+          <div class="mtask-date">完了 / 1h</div>
         </div>
       </div>
       <div class="member-task-item">
         <div class="mtask-dot ok done"></div>
         <div class="mtask-body">
-          <div class="mtask-text done">Daiki・伊藤とマーケ方針議論</div>
+          <div class="mtask-text done">CBS企画コンセプト考案</div>
+          <div class="mtask-date">完了 / 1.5h</div>
+        </div>
+      </div>
+      <div class="member-task-item">
+        <div class="mtask-dot ok done"></div>
+        <div class="mtask-body">
+          <div class="mtask-text done">CBSスタッフ質問リスト作成</div>
           <div class="mtask-date">完了 / 0.5h</div>
         </div>
       </div>
       <div class="member-task-item">
         <div class="mtask-dot ok"></div>
         <div class="mtask-body">
-          <div class="mtask-text">マーケ観点で良さそうなことをまとめる</div>
+          <div class="mtask-text">他マーケティング施策の検討</div>
           <div class="mtask-date">今後予定</div>
         </div>
       </div>
     </div>
     <div class="member-stat">
       <div class="member-stat-item"><div class="s-num" style="color:#e05c5c;">0</div><div class="s-label">緊急</div></div>
-      <div class="member-stat-item"><div class="s-num" style="color:#d4a017;">1</div><div class="s-label">進行中</div></div>
-      <div class="member-stat-item"><div class="s-num" style="color:#00a878;">1</div><div class="s-label">完了</div></div>
+      <div class="member-stat-item"><div class="s-num" style="color:#d4a017;">0</div><div class="s-label">進行中</div></div>
+      <div class="member-stat-item"><div class="s-num" style="color:#00a878;">3</div><div class="s-label">完了</div></div>
     </div>
     <div class="member-hours">
       <div class="h-top">
         <span class="h-label">⏱ 今月累計</span>
-        <span class="h-num">0.5<small>h / 20h</small></span>
+        <span class="h-num">3.5<small>h / 20h</small></span>
       </div>
-      <div class="h-bar-wrap"><div class="h-bar" style="width:2.5%;background:#8AABBA;"></div></div>
+      <div class="h-bar-wrap"><div class="h-bar" style="width:17.5%;background:#8AABBA;"></div></div>
     </div>
   </div>
 
@@ -1263,7 +2006,7 @@
 <div class="hours-accordion" id="hours-accordion">
   <div class="hours-accordion-toggle" onclick="document.getElementById('hours-accordion').classList.toggle('open')">
     <span class="toggle-label">⏱️ HOURS <span class="jp" style="font-family:var(--f-jp);font-size:12px;letter-spacing:0.06em;text-transform:none;color:var(--c-ink-3);margin-left:var(--sp-2);font-weight:500;">— 今月の累計稼働時間サマリー（最大 20h / 月）</span></span>
-    <span class="toggle-meta">チーム合計 <strong>37.7h</strong> / 月 <span class="toggle-arrow">▼</span></span>
+    <span class="toggle-meta">チーム合計 <strong>43.8h</strong> / 月 <span class="toggle-arrow">▼</span></span>
   </div>
   <div class="hours-accordion-content">
     <div class="card hours-card" style="margin-bottom: 24px;">
@@ -1274,8 +2017,8 @@
       </div>
       <div class="hours-row">
         <div class="h-name" style="cursor:pointer;" onclick="showHistory('kota')">伊藤 孝太<small>DRIVE 📊</small></div>
-        <div class="h-value" style="color:#4a90d9;">1.2<small style="font-size:10px;color:#9A9A9A;font-weight:400;"> / 20h</small></div>
-        <div class="h-bar-wrap"><div class="h-bar" style="width:6%;background:#4a90d9;"></div></div>
+        <div class="h-value" style="color:#4a90d9;">2.8<small style="font-size:10px;color:#9A9A9A;font-weight:400;"> / 20h</small></div>
+        <div class="h-bar-wrap"><div class="h-bar" style="width:14%;background:#4a90d9;"></div></div>
       </div>
       <div class="hours-row">
         <div class="h-name" style="cursor:pointer;" onclick="showHistory('misaki')">玉田 実咲<small>HANDLE 📊</small></div>
@@ -1284,8 +2027,8 @@
       </div>
       <div class="hours-row">
         <div class="h-name" style="cursor:pointer;" onclick="showHistory('yuki')">薮田 有希<small>WHEEL 📊</small></div>
-        <div class="h-value" style="color:#00a878;">9.5<small style="font-size:10px;color:#9A9A9A;font-weight:400;"> / 20h</small></div>
-        <div class="h-bar-wrap"><div class="h-bar" style="width:47.5%;background:#00a878;"></div></div>
+        <div class="h-value" style="color:#00a878;">11.0<small style="font-size:10px;color:#9A9A9A;font-weight:400;"> / 20h</small></div>
+        <div class="h-bar-wrap"><div class="h-bar" style="width:55%;background:#00a878;"></div></div>
       </div>
       <div class="hours-row">
         <div class="h-name" style="cursor:pointer;" onclick="showHistory('ikumi')">髙田 郁実<small>LOAD 📊</small></div>
@@ -1294,12 +2037,12 @@
       </div>
       <div class="hours-row">
         <div class="h-name" style="cursor:pointer;" onclick="showHistory('nakamura')">中村 和弥<small>TURBO 📊</small></div>
-        <div class="h-value" style="color:#8AABBA;">0.5<small style="font-size:10px;color:#9A9A9A;font-weight:400;"> / 20h</small></div>
-        <div class="h-bar-wrap"><div class="h-bar" style="width:2.5%;background:#8AABBA;"></div></div>
+        <div class="h-value" style="color:#8AABBA;">3.5<small style="font-size:10px;color:#9A9A9A;font-weight:400;"> / 20h</small></div>
+        <div class="h-bar-wrap"><div class="h-bar" style="width:17.5%;background:#8AABBA;"></div></div>
       </div>
       <div class="hours-total">
-        <span>チーム合計（7月分・7/3 時点／全員提出）</span>
-        <span><span class="t-num">37.7</span>h / 月</span>
+        <span>チーム合計（7月分・7/31 時点／全員提出）</span>
+        <span><span class="t-num">43.8</span>h / 月</span>
       </div>
     </div>
   </div>
@@ -1316,15 +2059,15 @@
       <div class="task">
         <div class="task-icon urgent">!</div>
         <div class="task-body">
-          <div class="task-name">CBS書類再提出</div>
+          <div class="task-name">仁和寺への持ち込み企画書作成</div>
           <div class="task-meta">
             <span class="tag red">🗓 今週中</span>
-            <span class="tag">担当: Daiki</span>
-            <span class="tag">CBS</span>
+            <span class="tag">担当: Ikumi</span>
+            <span class="tag">仁和寺</span>
           </div>
           <div class="hypothesis">
             <div class="hypothesis-label">💡 仮説</div>
-            CBS（Choose Base Shibuya）は7月からの出店開始を想定しており、契約書類の再提出が遅れると出店スケジュール全体が後ろ倒しになる。Misakiの契約周りやり取り・POPUP日程調整も書類完了が前提のため、ここがボトルネック。今週中の再提出で7月出店ラインを守る。
+            7/30の仁和寺MTGを終え、次アクションは持ち込み企画書の作成。MTGで得た先方の温度感が高いうちに具体案を返せるかが、この案件を前進させられるかの分かれ目。Daikiも仁和寺検討を進行中のため、企画書を軸に両者の方向性を揃える必要がある。
           </div>
         </div>
       </div>
@@ -1332,15 +2075,43 @@
       <div class="task">
         <div class="task-icon urgent">!</div>
         <div class="task-body">
-          <div class="task-name">仁和寺展開検討</div>
+          <div class="task-name">CBSへの運び屋業務 / CBS納品やりとり</div>
           <div class="task-meta">
             <span class="tag red">🗓 今週中</span>
-            <span class="tag">担当: Ikumi</span>
-            <span class="tag">2h</span>
+            <span class="tag">担当: Ikumi・Misaki</span>
+            <span class="tag">CBS</span>
           </div>
           <div class="hypothesis">
             <div class="hypothesis-label">💡 仮説</div>
-            ネクストアクションを先方送付済みのため、仁和寺側の返答が来る前にこちらの展開方針（イベント内容・モデル・体制）を整理しておく必要がある。先方の温度感が高いうちに具体案を返せるかどうかが、この案件を前進させられるかの分かれ目になる。
+            DaikiがCBS搬入・準備（JANコード等）を完了させ、出展フェーズに入った。残る運び屋業務（Ikumi）と納品やりとり（Misaki→Daikiに引継）が滞ると、店頭稼働に穴が空く。搬入直後の今が、CBSを確実に立ち上げきれるかのボトルネック。
+          </div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-icon urgent">!</div>
+        <div class="task-body">
+          <div class="task-name">Threads アカウント作成・リサーチ</div>
+          <div class="task-meta">
+            <span class="tag red">🗓 今週中</span>
+            <span class="tag">担当: Misaki</span>
+            <span class="tag">SNS</span>
+          </div>
+          <div class="hypothesis">
+            <div class="hypothesis-label">💡 仮説</div>
+            Instagram中心のSNS運用に加え、Threadsを新チャネルとして立ち上げる初動。アカウント作成とリサーチを今週中に済ませることで、既存のSNSコンテンツ展開（Daiki）と接続し、露出面を広げられる。
+          </div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-icon urgent">!</div>
+        <div class="task-body">
+          <div class="task-name">仁和寺資料確認</div>
+          <div class="task-meta">
+            <span class="tag red">🗓 今週中</span>
+            <span class="tag">担当: Misaki</span>
+            <span class="tag">仁和寺</span>
           </div>
         </div>
       </div>
@@ -1803,7 +2574,7 @@
 <div class="source-row">
   <span class="source-badge">#int-engineko-コアメンバー</span>
   <span class="source-badge">#06-engineko-all</span>
-  <span class="source-badge">Generated by Claude · 2026-07-03</span>
+  <span class="source-badge">Generated by Claude · 2026-07-31</span>
 </div>
 
 <!-- ========= HISTORY POPUP ========= -->
@@ -1839,7 +2610,7 @@ const memberHistory = {
     months: [
       {label: '5月', sub: '（推定）', hours: 15.0, isCurrent: false},
       {label: '6月', sub: '', hours: 12.0, isCurrent: false},
-      {label: '7月', sub: '今月', hours: 1.2, isCurrent: true}
+      {label: '7月', sub: '今月', hours: 2.8, isCurrent: true}
     ]
   },
   misaki: {
@@ -1859,7 +2630,7 @@ const memberHistory = {
     months: [
       {label: '5月', sub: '（推定）', hours: 10.0, isCurrent: false},
       {label: '6月', sub: '', hours: 10.0, isCurrent: false},
-      {label: '7月', sub: '今月', hours: 9.5, isCurrent: true}
+      {label: '7月', sub: '今月', hours: 11.0, isCurrent: true}
     ]
   },
   ikumi: {
@@ -1879,7 +2650,7 @@ const memberHistory = {
     months: [
       {label: '5月', sub: '', hours: 3.0, isCurrent: false},
       {label: '6月', sub: '', hours: 4.5, isCurrent: false},
-      {label: '7月', sub: '今月', hours: 0.5, isCurrent: true}
+      {label: '7月', sub: '今月', hours: 3.5, isCurrent: true}
     ]
   }
 };
