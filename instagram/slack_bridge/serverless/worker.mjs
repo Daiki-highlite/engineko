@@ -63,7 +63,7 @@ function shortcutPayload(env,b) {
     caption:plainCaption(e.text?.replace(/^!ig\n/,"")),files:fileIds(e.files,5)}};
 }
 async function callJSON(url,options={}) {
-  const r=await fetch(url,{...options,redirect:"error",signal:AbortSignal.timeout(60000)});
+  const r=await fetch(url,{...options,redirect:"manual",signal:AbortSignal.timeout(60000)});
   if(!r.ok)throw new Error("Remote HTTP error");
   const v=await r.json(); if(v.ok===false||v.error)throw new Error("Remote API error"); return v;
 }
@@ -152,7 +152,7 @@ async function stage(env,fileId,staged) {
   if(meta.is_external||meta.mode!=="hosted"||meta.size>MAX)throw new Error("Unsupported photo");
   const u=new URL(meta.url_private_download||meta.url_private);
   if(u.protocol!=="https:"||u.hostname!=="files.slack.com"||u.username||u.password||u.port)throw new Error("Untrusted photo host");
-  const r=await fetch(u,{headers:{"Authorization":"Bearer "+requireEnv(env,"SLACK_BOT_TOKEN")},redirect:"error",signal:AbortSignal.timeout(45000)});
+  const r=await fetch(u,{headers:{"Authorization":"Bearer "+requireEnv(env,"SLACK_BOT_TOKEN")},redirect:"manual",signal:AbortSignal.timeout(45000)});
   if(!r.ok||Number(r.headers.get("content-length")||0)>MAX)throw new Error("Photo download failed");
   const reader=r.body.getReader();const chunks=[];let size=0;
   while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>MAX){await reader.cancel();throw new Error("Photo too large");}chunks.push(value);}
