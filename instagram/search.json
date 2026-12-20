@@ -1,0 +1,189 @@
+{
+  "as_of": "2026-12-19",
+  "archive_queries": [
+    {
+      "id": 0,
+      "q": "site:instagrammernews.com/detail/ 招き猫 デザイン 置物 まねきねこ"
+    },
+    {
+      "id": 1,
+      "q": "site:instagrammernews.com/detail/ \"招き猫\" 陶器 幸運 瀬戸 猫 置物"
+    },
+    {
+      "id": 2,
+      "q": "site:instagrammernews.com/detail/ \"招き猫\" インテリア 置物 猫 オブジェ 福"
+    },
+    {
+      "id": 3,
+      "q": "site:instagrammernews.com/detail/ \"招き猫\" 九谷焼 まねきねこ 縁起物"
+    },
+    {
+      "id": 4,
+      "q": "site:instagrammernews.com/detail/ \"招き猫\" ベアブリック フィギュア medicom"
+    },
+    {
+      "id": 5,
+      "q": "site:instagrammernews.com/detail/ \"招き猫\" 郷土玩具 張り子 だるま 置物"
+    },
+    {
+      "id": 6,
+      "q": "site:instagrammernews.com/detail/ \"招き猫\" 豪徳寺 猫 お迎え 招福猫児"
+    },
+    {
+      "id": 7,
+      "q": "site:instagrammernews.com/detail/ \"招き猫\" まねき猫 アート 作品 アーティスト"
+    },
+    {
+      "id": 8,
+      "q": "site:instagrammernews.com/detail/ \"招き猫\" 中川政七商店 ビームス ジャパン"
+    },
+    {
+      "id": 9,
+      "q": "site:instagrammernews.com/detail/ \"招き猫\" リサラーソン ねこ まねくねこ"
+    },
+    {
+      "id": 10,
+      "q": "site:instagrammernews.com/detail/ \"縁起物\" だるま 置き物 インテリア オブジェ"
+    },
+    {
+      "id": 11,
+      "q": "site:instagrammernews.com/detail/ \"だるま\" 高崎 白河 デザイン 達磨 幸せ BEAMS"
+    },
+    {
+      "id": 12,
+      "q": "site:instagrammernews.com/detail/ \"縁起物\" 郷土玩具 干支 置物 手仕事"
+    },
+    {
+      "id": 13,
+      "q": "site:instagrammernews.com/detail/ \"縁起物\" 中川政七商店 干支 贈り物 飾り"
+    },
+    {
+      "id": 14,
+      "q": "site:instagrammernews.com/detail/ \"BE@RBRICK\" medicomtoy art toy コラボ"
+    },
+    {
+      "id": 15,
+      "q": "site:instagrammernews.com/detail/ \"ベアブリック\" メディコムトイ フィギュア アート"
+    },
+    {
+      "id": 16,
+      "q": "site:instagrammernews.com/detail/ \"ソフビ\" フィギュア 限定 猫 アーティスト ソフビ人形"
+    },
+    {
+      "id": 17,
+      "q": "site:instagrammernews.com/detail/ \"フィギュア\" KAWS TOY アート フィギュア"
+    },
+    {
+      "id": 18,
+      "q": "site:instagrammernews.com/detail/ \"フィギュア\" POP MART デザイナーズトイ アートトイ FIGURE"
+    },
+    {
+      "id": 19,
+      "q": "site:instagrammernews.com/detail/ \"フィギュア\" メディコムトイ コレクション インテリア 限定"
+    },
+    {
+      "id": 20,
+      "q": "site:instagrammernews.com/detail/ \"リサラーソン\" 猫 置物 陶器 マイキー"
+    },
+    {
+      "id": 21,
+      "q": "site:instagrammernews.com/detail/ \"オブジェ\" 陶器 ネコ 猫 飾る 置物 作家"
+    },
+    {
+      "id": 22,
+      "q": "site:instagrammernews.com/detail/ \"置物\" 干支 陶器 玄関 お正月 飾り 贈り物"
+    },
+    {
+      "id": 23,
+      "q": "site:instagrammernews.com/detail/ \"オブジェ\" アート 北欧 飾り棚 飾る インテリア オルネドフォイユ"
+    },
+    {
+      "id": 24,
+      "q": "site:instagrammernews.com/detail/ \"置物\" 猫 陶器 猫の日 カリモク お迎え ねこ"
+    },
+    {
+      "id": 25,
+      "q": "site:instagrammernews.com/detail/ \"瀬戸焼\" 職人 窯元 手仕事 瀬戸 陶器 うつわ"
+    },
+    {
+      "id": 26,
+      "q": "site:instagrammernews.com/detail/ \"釉薬\" 職人 窯元 うつわ 陶器 仕上げ"
+    },
+    {
+      "id": 27,
+      "q": "site:instagrammernews.com/detail/ \"九谷焼\" 職人 絵付け 伝統工芸 作品"
+    },
+    {
+      "id": 28,
+      "q": "site:instagrammernews.com/detail/ \"張り子\" 郷土玩具 日本 民芸 縁起 干支"
+    },
+    {
+      "id": 29,
+      "q": "site:instagrammernews.com/detail/ \"こけし\" デザイン 手仕事 インテリア 近代 郷土玩具"
+    },
+    {
+      "id": 30,
+      "q": "site:instagrammernews.com/detail/ \"まねきねこ\" 置物 ねこ 雑貨 開運 貯金箱"
+    },
+    {
+      "id": 31,
+      "q": "site:instagrammernews.com/detail/ \"まねき猫\" 置物 幸運 縁起 陶器 手招き"
+    },
+    {
+      "id": 32,
+      "q": "site:instagrammernews.com/detail/ \"まねくねこ\" 陶器 リサラーソン 猫 波佐見焼"
+    },
+    {
+      "id": 33,
+      "q": "site:instagrammernews.com/detail/ \"招き猫\" 猫の日 瀬戸市 作家 招き猫まつり"
+    },
+    {
+      "id": 34,
+      "q": "site:instagrammernews.com/detail/ \"招き猫\" 正月 幸運 招き猫の日 お土産 置き物"
+    },
+    {
+      "id": 35,
+      "q": "site:instagrammernews.com/detail/ \"ソフビ\" くじ 抽選 販売 怪獣 造形 コレクション"
+    },
+    {
+      "id": 36,
+      "q": "site:instagrammernews.com/detail/ \"MEDICOM TOY\" BEARBRICK ベアブリック 限定 フィギュア"
+    },
+    {
+      "id": 37,
+      "q": "site:instagrammernews.com/detail/ \"オブジェ\" 招き猫 だるま 彫刻 動物 木彫り 置物 インテリア"
+    },
+    {
+      "id": 38,
+      "q": "site:instagrammernews.com/detail/ \"招き猫\" フィギュア BEAMS 福を招く 猫 限定 幸福"
+    },
+    {
+      "id": 39,
+      "q": "site:instagrammernews.com/detail/ \"縁起もの\" 干支 手しごと 置き物 インテリア"
+    }
+  ],
+  "tags": [
+    "bearbrick",
+    "blindbox",
+    "ceramicart",
+    "ceramicartist",
+    "ceramicdesign",
+    "potteryprocess",
+    "ceramicstudio",
+    "ceramicsculpture",
+    "japandi",
+    "manekineko",
+    "luckycat",
+    "japanesedesign",
+    "minimalisthome",
+    "kokeshi"
+  ],
+  "sources": [
+    "https://picmany.com/medicom_toy",
+    "https://picmany.com/popmart_us",
+    "https://picmany.com/kasinglung",
+    "https://picmany.com/designercon",
+    "https://picmany.com/kaws",
+    "https://picmany.com/lobjet"
+  ]
+}

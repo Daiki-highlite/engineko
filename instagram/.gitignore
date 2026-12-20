@@ -1,0 +1,9 @@
+# Keep nonpublic insights, editorial reviews and delivery state out of Git.
+.env*
+__pycache__/
+*.pyc
+plan.jsonl
+observations.jsonl
+reviews.jsonl
+delivery/
+private/

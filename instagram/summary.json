@@ -1,0 +1,169 @@
+{
+  "n": 544,
+  "accounts": 266,
+  "direct": 90,
+  "with_metric": 172,
+  "dated_2026": 126,
+  "briefs": 30,
+  "types": {
+    "archive": 307,
+    "tag_snapshot": 109,
+    "instagram": 65,
+    "instagram+profile_snapshot": 25,
+    "profile_snapshot": 38
+  },
+  "categories": {
+    "cat": {
+      "n": 54,
+      "accounts": 40,
+      "direct": 10,
+      "with_metric": 5,
+      "dated_2026": 10,
+      "archive_n": 39,
+      "questions": 6,
+      "reposts": 1,
+      "tag_median": 12
+    },
+    "craft": {
+      "n": 95,
+      "accounts": 67,
+      "direct": 13,
+      "with_metric": 39,
+      "dated_2026": 13,
+      "archive_n": 43,
+      "questions": 3,
+      "reposts": 1,
+      "tag_median": 22
+    },
+    "folk": {
+      "n": 83,
+      "accounts": 53,
+      "direct": 12,
+      "with_metric": 6,
+      "dated_2026": 12,
+      "archive_n": 65,
+      "questions": 8,
+      "reposts": 0,
+      "tag_median": 13
+    },
+    "object": {
+      "n": 79,
+      "accounts": 41,
+      "direct": 3,
+      "with_metric": 26,
+      "dated_2026": 12,
+      "archive_n": 50,
+      "questions": 9,
+      "reposts": 0,
+      "tag_median": 19.5
+    },
+    "place": {
+      "n": 53,
+      "accounts": 37,
+      "direct": 9,
+      "with_metric": 34,
+      "dated_2026": 19,
+      "archive_n": 12,
+      "questions": 2,
+      "reposts": 0,
+      "tag_median": 9.0
+    },
+    "toy": {
+      "n": 180,
+      "accounts": 68,
+      "direct": 43,
+      "with_metric": 62,
+      "dated_2026": 60,
+      "archive_n": 98,
+      "questions": 7,
+      "reposts": 14,
+      "tag_median": 6.0
+    }
+  },
+  "tag_samples": {
+    "bearbrick": {
+      "selected": 12,
+      "median_views": 67132.5,
+      "min": 15608,
+      "max": 1030141
+    },
+    "blindbox": {
+      "selected": 10,
+      "median_views": 305139.5,
+      "min": 57368,
+      "max": 2783982
+    },
+    "ceramicart": {
+      "selected": 11,
+      "median_views": 426045,
+      "min": 112896,
+      "max": 18513632
+    },
+    "ceramicartist": {
+      "selected": 11,
+      "median_views": 175192,
+      "min": 14057,
+      "max": 434744
+    },
+    "ceramicdesign": {
+      "selected": 4,
+      "median_views": 82721.0,
+      "min": 6586,
+      "max": 903049
+    },
+    "potteryprocess": {
+      "selected": 12,
+      "median_views": 816478.5,
+      "min": 1979,
+      "max": 13275449
+    },
+    "ceramicstudio": {
+      "selected": 6,
+      "median_views": 11343.5,
+      "min": 1530,
+      "max": 54726
+    },
+    "ceramicsculpture": {
+      "selected": 12,
+      "median_views": 23418.0,
+      "min": 707,
+      "max": 176029
+    },
+    "japandi": {
+      "selected": 12,
+      "median_views": 550467.0,
+      "min": 6848,
+      "max": 6563826
+    },
+    "manekineko": {
+      "selected": 6,
+      "median_views": 29096.0,
+      "min": 400,
+      "max": 243762
+    },
+    "luckycat": {
+      "selected": 4,
+      "median_views": 7701.5,
+      "min": 2961,
+      "max": 154279
+    },
+    "japanesedesign": {
+      "selected": 2,
+      "median_views": 1257717.0,
+      "min": 15326,
+      "max": 2500108
+    },
+    "minimalisthome": {
+      "selected": 2,
+      "median_views": 388669.5,
+      "min": 119421,
+      "max": 657918
+    },
+    "kokeshi": {
+      "selected": 5,
+      "median_views": 2706,
+      "min": 484,
+      "max": 54258
+    }
+  }
+}
