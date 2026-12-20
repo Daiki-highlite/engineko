@@ -1,50 +1,32 @@
-# ENGINEKO 投稿室 / on-demand Worker
+# ENGINEKO 投稿室 / on-demand Worker（thread-v2）
+対象は Slack `#int-engineko-コミュニテイ` のみ。公開先は指定された1つの Instagram プロアカウント。チャンネル内の全員が依頼・投稿案レビューを利用でき、公開承認は投稿案を送った本人だけ。常駐サーバー・定時処理・有料APIなし。
 
-対象: Slack の int-engineko-コミュニテイ。公開先は指定した1つの Instagram プロアカウント。早川・玉田のみ操作可能。外部用・広告・DMの権限不要。定時レポート、ポーリング、Cron、常駐サーバーは使わない。Cloudflare Queue は明示的な依頼とその結果処理のためだけに起動する。
+## 使い方は2通りのみ
 
-## 使い方（接続・検証後）
-
-| Slack 操作 | 処理 |
+| 契機 | 行われること |
 |---|---|
-| `@ENGINEKO Post Desk 投稿` + 改行 + 完成文 + JPEG | そのまま公開。成功リンク・過去3投稿の実測値・次回改善案をスレッドで返信 |
-| `@ENGINEKO Post Desk 文案` + 改行 + 確認済みの特徴 + JPEG | 英語主軸＋日本語の未公開文案3案。写真・事実・ブランドの研究知識を根拠に提案 |
-| `@ENGINEKO Post Desk 分析` | 直近3投稿の実測値、保存率・シェア率・フォロー率、次回検証仮説 |
-| `@ENGINEKO Post Desk 週次` | 現フォロワー数、2027-02-28の1万人目標に必要な純増ペース、実測期間が十分なら週換算成長、3投稿分析 |
-| グローバルショートカット Instagram文案相談 | 写真1〜3枚・特徴フォームから対象チャンネルに文案 |
-| メッセージショートカット Instagramに投稿 | 対象チャンネルの許可ユーザーによる完成文・添付写真を公開 |
+| Botをメンション（コマンド不要） | 直近3投稿・フォロワー数・公開ニュースを取得 → 相関仮説と次の検証、判定指標をSlackスレッドに返信 |
+| チャンネルに本文＋JPEG写真の新規メッセージ | AIがレビューし、原文または改善案の公開予定全文を提示 → 本人が同じスレッドに `OK` とだけ返信 → 承認内容を公開・InstagramのURLを返信 |
 
-JPEGのみ、3MiB/枚まで、1〜5枚、4:5〜1.91:1。カルーセルは同じアスペクト比。横縦は事前に正規化。動画・PNG・リールは本版では未対応。1200文字以内の特徴、2200文字以内の完成文を入力。本システムは投稿を勝手に編集しない。
+投稿前レビューでは写真と本文を確認したうえで、公開予定文を提示。重大な懸念や添付不備では公開保留となり、修正した案を新規投稿。写真だけのメッセージや明示的な「投稿」のみの場合は素材を揃える案内のみ。普通の会話、ファイル以外の資料、スタンプ、別チャンネル、別の人のOKは公開しない。承認は24時間以内、確認メッセージより後の本人の返信だけ有効。既存のショートカット・旧直接公開経路は無効。実公開モードへ切り替える前にdry_runでテスト。
 
-## 導入順序
-1. Nodeの模擬テスト: `node --test test_worker.mjs`
-2. CloudflareのアカウントがFreeプランであることを確認し、Workers / D1 / Queues / private KV / Workers AIを用意。R2、OpenAI API、有料AI Gatewayクレジットは不要。無料枠が尽きれば停止し、上位プランへ移行しない。
-3. ダッシュボードからコードを配置する場合は生成済み `worker.bundle.js` を単一ESモジュールとして使用する。CLIの場合は `wrangler.example.toml` を `wrangler.toml` にコピーし、D1のIDを設定。 `npx wrangler d1 execute engineko-post-room --remote --file=schema.sql`。 `npx wrangler deploy`。
-4. Workerの秘密変数として Slack署名シークレット、Bot Token、Instagram Token、メディア署名用ランダム文字列を設定する。秘密はコミットしない。
-5. 一般変数を設定。Slackのworkspace/channel/user IDsとアプリIDは管理画面で確認。対象InstagramのIDとusernameの両方を照合。APIバージョンとモードをトークンの発行経路と一致させる。
-6. Slackのアプリ設定をHTTP版manifestに変更する。Worker URLを2箇所に代入。Socket Mode・旧message購読を停止、`app_mention`に変更。ワークスペースへ再インストールして投稿チャンネルだけに招待。
-7. Metaは所有するInstagramプロアカウントのみを認証。Facebook loginの場合は同じアカウントをFacebookページに連携、適切な権限を付与する。Unified loginを使う場合もAPI・権限・IDを検証する。テスト権限と公開状態はMeta要件次第。
-8. `BRIDGE_MODE=dry_run` のまま実チャンネルで投稿、文案、分析、週次をテスト。実Instagramデータが読めない場合は承認・権限・トークンを確認。テスト中はインスタに投稿しない。
-9. ユーザー確認の上 `BRIDGE_MODE=live` に変更し、承認済み素材で1回のみ投稿しリンクと数値を確認。エラー・結果不明はInstagramを直接確認し、安易に再投稿しない。
+JPEGのみ、3MiB/枚まで、1〜5枚、4:5〜1.91:1、カルーセルは同じアスペクト比。EXIFの向きは事前に正規化。動画・PNG・リールの**投稿**は未対応（既存リールの分析は可）。2200文字以内。AI画像解析は先頭最大3枚、残りは人が確認。無料枠等で画像AIに失敗した場合は文章だけのレビューであることを明示する。
 
-### 秘密変数
-`SLACK_SIGNING_SECRET`, `SLACK_BOT_TOKEN`, `IG_TOKEN`, `MEDIA_SIGNING_SECRET`
+## セットアップ
+1. Node 24以上で `node --test test_worker.mjs`（SQLiteによる模擬承認→投稿→URL返却を含む）。
+2. Cloudflare Workers Free / D1 / Queues / private KV / Workers AIを用意。`wrangler.example.toml` と `schema.sql` を利用。ダッシュボードでは `worker.bundle.js` を単一ESモジュールとしてデプロイ。
+3. 秘密変数 `SLACK_SIGNING_SECRET`, `SLACK_BOT_TOKEN`, `IG_TOKEN`, `MEDIA_SIGNING_SECRET` を登録。認証情報はコミットしない。
+4. 一般変数 `SLACK_APP_ID`, `SLACK_TEAM_ID`, `SLACK_CHANNEL_ID`, `SLACK_BOT_USER_ID`, `IG_USER_ID`, `IG_EXPECTED_USERNAME`, `IG_VERSION`, `IG_AUTH_MODE`, `FREE_PLAN_CONFIRMED`, `MEDIA_ORIGIN`, `BRIDGE_MODE` を照合。旧 `SLACK_ALLOWED_USERS` は参照しない。
+5. Slack Events APIを `app_mention` と `message.groups` に設定。既存の `groups:history` スコープを使用。Botは指定プライベートチャンネルだけに招待。Webhook `https://<worker>/slack/events`。Interactivity・ショートカット・Socket Mode無効。
+6. Metaで対象Instagramアカウントのみにプロフィール、投稿、インサイトの権限を付与。IDとusernameを公開直前にも照合する。
+7. `BRIDGE_MODE=dry_run` でメンション、本文と写真、本人のOKを試す。既存の投稿が増えていないことを確認。公開予定文を確認したユーザーの了承後に `live` に切り替え、実際に許可された写真・本文で1回だけ本番検証。
 
-### 一般変数
-`SLACK_APP_ID`, `SLACK_TEAM_ID`, `SLACK_CHANNEL_ID`, `SLACK_BOT_USER_ID`, `SLACK_ALLOWED_USERS` (カンマ区切り), `IG_USER_ID`, `IG_EXPECTED_USERNAME`, `IG_VERSION`, `IG_AUTH_MODE` (facebook または instagram), `FREE_PLAN_CONFIRMED` (アカウントがWorkers Freeの場合だけtrue), `MEDIA_ORIGIN` (WorkerのHTTPSオリジン), `BRIDGE_MODE`
-
-Slackの署名検証、時刻・対象ユーザー・チャネル確認、D1による重複防止、公開直前の対象アカウント再照合、結果不明時に再試行しない設計。Slackの添付はプライベートWorkers KVに15分間だけ置き、D1の有効期限・HMAC署名付きHTTPS URLを介してMeta/AIに渡す。処理終了後にD1リースを破棄し、KVを削除する。KV反映に65秒待つ。閲覧できるURL・認証情報をGitHubに置かない。観測できない指標は未取得と表示。データは呼び出した時点の累積値であり、日次の自動観測ではない。
+## 安全・運用
+署名とタイムスタンプ、チーム・チャンネル、本人、承認メッセージ時刻を照合。D1のジョブに公開予定文・写真IDとSHA256を記録。承認後に写真変更があれば公開しない。公開処理はD1のCASで1回のみ。旧直接投稿ジョブは拒否。公開結果不明時は自動再投稿せずInstagramを直接確認。写真はAIレビュー時にメタデータを削除し直接AIに送る。公開時だけプライベートKVの期限15分の署名URLを使い、処理後削除する。KV反映に65秒待つ。Cloudflare Freeに限定、AI呼び出し20回/UTC日、プロバイダ無料枠が尽きれば停止。有料フォールバックなし。
 
 ## PDCA
-毎週の定例で `週次` を実行。玉田が候補・素材の制作と投稿・数値検証を担当、早川が編集方針・優先順位・ブランド表現を判断。原則1回の実験で1要素だけ変更。比較には同形式・同観測窓・広告有無を確認する。D1の snapshots には投稿文を含む観測データを蓄積。24/72/168時間近辺で手動分析された場合のみ、比較用の observations に記録。データ不足の時点でAIの学習に基づく因果を断定しない。ファインチューニングは実績と人の評価が十分集まるまでは行わず、検索・プロンプトの改善で運用。
+Slackの分析は「次の投稿でやること・相関仮説・実測根拠・次回判定基準」を最初に表示し、3投稿のリーチ/表示、保存・シェア・フォロー増・各率を改行して表示。観測不能は未取得。24/72/168時間に近い手動計測だけを同観測窓の比较データに蓄積する。少数・広告条件不明のときは相関を因果と断定しない。公開ニュースは固定のInstagram・日本工芸/収集/アートの Google News RSS を呼び出し時に取得、直近30日・出典・日付・リンク付き。競合Instagramの非公開Insightsや網羅的投稿データは取得しない。ニュース取得失敗は明示。目標は2027-02-28までの10,000人（達成保証ではない）。玉田が投稿検証責任者、早川が編集方針を判断。最初は各回1要素のみ変更し、データが蓄積されたらプロンプトとナレッジを改善する。モデルのファインチューニングは未実装。
 
-## 追加費用0円の運用ガード
-- Workers Free の実際のアカウントプランを確認してから `FREE_PLAN_CONFIRMED=true`。契約を変更した場合は直ちにfalseに戻す。アカウント全体の無料枠停止を利用し、アプリ側の上限だけで請求0円を保証しない。
-- Workers AIを利用。Qwen3.8 27Bのビジョン入力とテキスト生成を使用。画像はJPEGメタデータを削除後にデータURIとして直接送信し、文案依頼時は画像の公開用URLを発行しない。画像経路は実際のJPEGでの検証が必要。
-- AIはアプリ全体でUTC日付ごとに最大20回まで。プロバイダの10,000 Neurons/日の無料割当が先に尽きた場合は失敗し、有料モデル・OpenAI APIへフォールバックしない。無料枠の残量は他Workersの利用状況にも左右される。
-- KVは無料枠（1GB、1,000書き込み/日）を共有する。写真サイズ3MiB、最大5枚、AIは最大3枚で小規模運用。KV読み書き/Worker CPU/Queue上限エラーでは公開を保留する。
-- 無料プランではWorker CPUが厳しいため、最初に実画像・連続呼び出しで検証する。画像のサイズ・枚数の制約を超える場合は手動運用に戻す。
-- 参考: https://developers.cloudflare.com/workers-ai/platform/pricing/ ; https://developers.cloudflare.com/kv/platform/pricing/ ; https://developers.cloudflare.com/workers/platform/limits/
-
-## 未公開状態
-本番クラウド環境と各アカウントの権限が結び付くまでは模擬テストのみ。稼働確認は別途行い、実投稿成功を意味しない。
-
+## 技術参考
+- https://docs.slack.dev/reference/events/message.groups/ （プライベートチャンネルの新規投稿・返信）
+- https://developers.cloudflare.com/workers-ai/platform/pricing/ （無料枠）
