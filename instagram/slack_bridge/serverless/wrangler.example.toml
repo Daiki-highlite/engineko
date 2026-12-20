@@ -1,0 +1,30 @@
+name = "engineko-post-room"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[vars]
+BRIDGE_MODE = "dry_run"
+IG_AUTH_MODE = "facebook"
+IG_VERSION = "v25.0"
+OPENAI_MODEL = "gpt-4.1-mini"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "engineko-post-room"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "engineko-post-room-media"
+
+[[queues.producers]]
+binding = "JOBS"
+queue = "engineko-post-room-jobs"
+
+[[queues.consumers]]
+queue = "engineko-post-room-jobs"
+max_batch_size = 1
+max_concurrency = 1
+max_retries = 2
+# There is intentionally no Cron Trigger.
