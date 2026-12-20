@@ -45,3 +45,17 @@ test("unauthenticated webhook is rejected before any side effect",async()=>{
   const response=await worker.fetch(new Request("https://example.test/slack/events",{method:"POST",body:"{}"}),env,{});
   assert.equal(response.status,401);
 });
+
+test("free configuration has no automatic or billable fallback",async()=>{
+  const {reserveAI}=await import("./worker.mjs");
+  await assert.rejects(reserveAI({},1),/Free plan/);
+  let count=0;
+  const fake={FREE_PLAN_CONFIRMED:"true",AI:{},DB:{prepare(){return {bind(day,n,max){return {first:async()=>count+n<=max?{calls:count+=n}:null}}}}}};
+  for(let i=0;i<20;i++)await reserveAI(fake,1);
+  await assert.rejects(reserveAI(fake,1),/daily limit/);
+  assert.equal(typeof worker.scheduled,"undefined");
+});
+test("over 5 files cannot be published",()=>{
+  const files=Array.from({length:6},(_,i)=>({id:"F"+(i+1)}));
+  assert.throws(()=>parseMention(env,body("<@UBOT> 投稿\n写真",{files})),/Invalid files/);
+});

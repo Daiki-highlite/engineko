@@ -7,16 +7,19 @@ workers_dev = true
 BRIDGE_MODE = "dry_run"
 IG_AUTH_MODE = "facebook"
 IG_VERSION = "v25.0"
-OPENAI_MODEL = "gpt-4.1-mini"
+FREE_PLAN_CONFIRMED = "false"  # set true only after verifying the account is on Workers Free
 
 [[d1_databases]]
 binding = "DB"
 database_name = "engineko-post-room"
 database_id = "REPLACE_WITH_D1_DATABASE_ID"
 
-[[r2_buckets]]
+[[kv_namespaces]]
 binding = "MEDIA"
-bucket_name = "engineko-post-room-media"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[ai]
+binding = "AI"
 
 [[queues.producers]]
 binding = "JOBS"

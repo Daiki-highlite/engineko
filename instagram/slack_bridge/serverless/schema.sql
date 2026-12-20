@@ -32,3 +32,10 @@ CREATE TABLE IF NOT EXISTS snapshots (
   data TEXT NOT NULL,
   PRIMARY KEY (media_id,observed)
 );
+
+CREATE TABLE IF NOT EXISTS media_leases (
+  key TEXT PRIMARY KEY, expires INTEGER NOT NULL, size INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS ai_usage (
+  day TEXT PRIMARY KEY, calls INTEGER NOT NULL CHECK(calls>=0 AND calls<=20)
+);
