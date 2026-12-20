@@ -59,3 +59,22 @@ test("over 5 files cannot be published",()=>{
   const files=Array.from({length:6},(_,i)=>({id:"F"+(i+1)}));
   assert.throws(()=>parseMention(env,body("<@UBOT> 投稿\n写真",{files})),/Invalid files/);
 });
+test("signed global shortcut with no api_app_id opens only the authorized modal",async()=>{
+  const real=globalThis.fetch;
+  const calls=[];
+  globalThis.fetch=async(url,opts)=>{calls.push({url,body:JSON.parse(opts.body)});return new Response('{"ok":true}');};
+  const e={...env,SLACK_SIGNING_SECRET:"fixture",SLACK_BOT_TOKEN:"fixture"};
+  const make=payload=>{const raw=new URLSearchParams({payload:JSON.stringify(payload)}).toString(),t=String(Math.floor(Date.now()/1000)),sig="v0="+createHmac("sha256",e.SLACK_SIGNING_SECRET).update(`v0:${t}:${raw}`).digest("hex");return new Request("https://example.test/slack/interactivity",{method:"POST",body:raw,headers:{"content-type":"application/x-www-form-urlencoded","X-Slack-Request-Timestamp":t,"X-Slack-Signature":sig}});};
+  const payload={type:"shortcut",callback_id:"ig_caption",team:{id:e.SLACK_TEAM_ID},user:{id:"UEXAMPLE"},trigger_id:"fixture"};
+  try{let pending=[];const ctx={waitUntil(p){pending.push(p)}};
+    for(const denied of [{...payload,user:{id:"UOTHER"}},{...payload,api_app_id:"AOTHER"},{...payload,team:{id:"TOTHER"}}])assert.equal((await worker.fetch(make(denied),e,ctx)).status,200);
+    assert.equal(calls.length,0);
+    assert.equal((await worker.fetch(make(payload),e,ctx)).status,200);await Promise.all(pending);
+    assert.equal(calls.length,1);assert.ok(calls[0].url.endsWith("/views.open"));assert.equal(calls[0].body.view.callback_id,"ig_caption_form");
+  }finally{globalThis.fetch=real;}
+});
+test("image base64 encoding retains full bytes across chunks",async()=>{
+  const {base64JPEG}=await import("./worker.mjs");
+  const bytes=Uint8Array.from({length:49155},(_,i)=>i%256);
+  assert.equal(base64JPEG(bytes),Buffer.from(bytes).toString("base64"));
+});
