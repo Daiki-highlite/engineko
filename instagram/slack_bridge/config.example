@@ -1,0 +1,17 @@
+# Copy into a private environment or secrets manager. Do not commit real values.
+BRIDGE_MODE=dry_run
+BRIDGE_DIRECT_CHANNEL=false
+BRIDGE_DATA_DIR=/path/outside/repository/engineko-ig-bridge
+SLACK_TEAM_ID=TEXAMPLE
+SLACK_CHANNEL_ID=CEXAMPLE
+SLACK_ALLOWED_USERS=UEXAMPLE,UEXAMPLE2
+SLACK_BOT_TOKEN=
+SLACK_APP_TOKEN=
+IG_VERSION=
+IG_USER_ID=
+IG_EXPECTED_USERNAME=engineko_en
+IG_TOKEN=
+MEDIA_BUCKET=
+MEDIA_PREFIX=engineko-instagram-staging/
+OPENAI_API_KEY=
+OPENAI_MODEL=
